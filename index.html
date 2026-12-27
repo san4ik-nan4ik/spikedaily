@@ -1215,6 +1215,53 @@ a:hover{color:var(--yellow)}
 @media (prefers-reduced-motion:reduce){
   .mp-spinner,.mp-count-number{animation:none!important}
 }
+
+/* SpikeDaily — магазин скинов, рейтинг и Spike Rush: дополнительные стили. */
+.shop-balance{align-items:center}
+.shop-active-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.shop-cube{width:96px;max-width:100%;margin:4px auto 6px}
+.shop-cube-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 0 rgba(6,18,58,.55))}
+.shop-cube-lg{width:110px;margin:0}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:22px}
+.shop-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 12px;text-align:center;min-width:0;border:3px solid var(--line-strong);border-radius:8px;background:linear-gradient(180deg,#285be8 0%,#1a41c9 100%);box-shadow:5px 5px 0 var(--shadow),inset 0 2px 0 rgba(255,255,255,.16)}
+.shop-card.is-active{border-color:var(--lime);background:linear-gradient(180deg,#2f6cf4 0%,#1d49d6 100%)}
+.shop-card.is-locked{opacity:.78;border-style:dashed}
+.shop-card h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:16px;line-height:1.2;color:#fff}
+.shop-price{margin:0;font-size:12.5px;font-weight:700;color:var(--yellow)}
+.shop-card-action{margin-top:4px;min-height:38px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+
+.division-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.division-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border:2px solid var(--line-strong);border-radius:5px;background:rgba(6,18,58,.32);font-size:13px;color:#eef5ff}
+.division-row.is-current{border-color:var(--lime);background:rgba(134,255,79,.16);color:#fff;font-weight:700}
+.division-name{flex:1;font-family:var(--font-display);font-weight:400;font-size:14px;color:var(--yellow)}
+.division-range{font-size:11.5px;color:#d6e4ff;white-space:nowrap}
+
+/* Spike Rush */
+.mp-mode-switch{margin:8px 0 12px;padding:10px 12px;border:2px solid var(--line-strong);border-radius:6px;background:rgba(6,18,58,.28)}
+.mp-mode-btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.mp-mode-btns .btn{margin:0}
+.mp-mode-switch .fine{margin:0}
+.mp-mode-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 12px;font-size:13px;line-height:1.45;color:#eef5ff}
+.mp-rush-hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 12px;padding:10px 12px;border:2px solid var(--line-strong);border-radius:6px;background:linear-gradient(180deg,rgba(6,18,58,.55),rgba(6,18,58,.32))}
+.mp-hearts{display:inline-flex;align-items:center;gap:2px;font-size:24px;line-height:1;letter-spacing:.02em}
+.mp-heart-on{color:#ff5c7a;text-shadow:0 2px 0 var(--ink)}
+.mp-heart-off{color:rgba(255,255,255,.22);text-shadow:none}
+.mp-xp-wrap{display:flex;align-items:center;gap:8px;flex:1;min-width:180px;font-size:12px;font-weight:700;color:#eef5ff}
+.mp-xp-track{flex:1;height:12px;border:2px solid var(--line-strong);border-radius:4px;background:#06123a;overflow:hidden;min-width:80px}
+.mp-xp-track i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime),var(--yellow));transition:width .2s ease}
+.mp-xp-wrap strong{font-family:var(--font-display);font-weight:400;font-size:12px;color:var(--yellow);white-space:nowrap}
+.mp-player.is-eliminated{opacity:.55;border-style:dashed}
+.mp-player.is-eliminated .mp-player-score{color:#ffc2c2}
+
+@media (max-width:479px){
+  .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .shop-card{padding:11px 8px}
+  .shop-cube{width:78px}
+  .mp-xp-wrap{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .mp-xp-track i{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1246,6 +1293,8 @@ a:hover{color:var(--yellow)}
     <symbol id="i-collection" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="3.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="3.5" y="13.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2.1"/><rect x="13.5" y="13.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="2.1"/></symbol>
     <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M4 9.4h3L11 6v12l-4-3.4H4V9.4z" fill="currentColor"/><path d="M14.4 8.6a5 5 0 010 6.8M17.2 5.8a9 9 0 010 12.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/></symbol>
     <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M4 9.4h3L11 6v12l-4-3.4H4V9.4z" fill="currentColor"/><path d="M15 9l5 6M20 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+    <symbol id="i-music-on" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="square"/><circle cx="6.4" cy="18" r="2.7" fill="currentColor"/><circle cx="16.4" cy="16" r="2.7" fill="currentColor"/></symbol>
+    <symbol id="i-music-off" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="square"/><circle cx="6.4" cy="18" r="2.7" fill="currentColor"/><circle cx="16.4" cy="16" r="2.7" fill="currentColor"/><path d="M4 4l16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
   </svg>
 
@@ -1265,6 +1314,9 @@ a:hover{color:var(--yellow)}
         <a href="#/collection" data-nav="collection">Коллекция</a>
       </nav>
       <div class="header-actions">
+        <button class="icon-btn" id="headerMusicBtn" type="button" data-action="toggle-music" aria-label="Выключить музыку" aria-pressed="true">
+          <svg class="ic" aria-hidden="true" focusable="false"><use id="headerMusicIcon" href="#i-music-on"></use></svg>
+        </button>
         <button class="icon-btn" id="headerSoundBtn" type="button" data-action="toggle-sound" aria-label="Выключить звук" aria-pressed="true">
           <svg class="ic" aria-hidden="true" focusable="false"><use id="headerSoundIcon" href="#i-sound-on"></use></svg>
         </button>
@@ -1297,6 +1349,7 @@ a:hover{color:var(--yellow)}
           <a href="#/unlimited">Бесконечные забеги</a>
           <a href="#/archive">Архив</a>
           <a href="#/collection">Коллекция</a>
+          <a href="#/shop">Магазин скинов</a>
           <a href="#/modes">Режимы</a>
         </nav>
         <nav class="footer-col" aria-label="Справка">
@@ -1305,7 +1358,7 @@ a:hover{color:var(--yellow)}
           <a href="#/how-scoring-works">Как считаются очки</a>
           <a href="#/faq">FAQ</a>
           <a href="#/settings">Настройки</a>
-          <a href="#/leaderboard">Рейтинг · скоро</a>
+          <a href="#/leaderboard">Рейтинг и лиги</a>
         </nav>
         <nav class="footer-col" aria-label="О проекте">
           <h2>О проекте</h2>
@@ -2467,7 +2520,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     },
     {
       q: 'Нужна ли регистрация, чтобы играть?',
-      a: 'Нет. Забег, серия дней, коллекция и архив работают без аккаунта: прогресс хранится в этом браузере. Аккаунт понадобится только в полной версии — для синхронизации между устройствами, друзей и рейтингов.'
+      a: 'Нет. Забег, серия дней, коллекция, архив, комната друзей, рейтинг и магазин работают без аккаунта: прогресс хранится в этом браузере. Аккаунт понадобится позже — для синхронизации между устройствами и глобального рейтинга.'
     },
     {
       q: 'Как выбираются семь заданий дня?',
@@ -2494,8 +2547,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       a: 'В офлайн-MVP нет сервера, поэтому число игроков, средний результат и процент обогнанных игроков рассчитываются детерминированной демо-моделью по дню или номеру забега. Это не реальные пользователи. В полной версии эти цифры будут приходить с сервера.'
     },
     {
-      q: 'Будут ли Spike Rush, лиги, друзья и рейтинг?',
-      a: 'Комната друзей уже доступна: создай комнату и пригласи 2–8 друзей по коду или ссылке — у всех будут одинаковые 7 вопросов, общий таймер и таблица результатов. Spike Rush на 2–16 игроков с передачей шипа, шесть дивизионов лиг, общий рейтинг, PWA и магазин появятся в полной версии.'
+      q: 'Что такое Spike Rush, рейтинг и магазин?',
+      a: 'Комната друзей и Spike Rush уже доступны в разделе «С друзьями»: 2–16 игроков по коду или ссылке, одинаковые 7 вопросов, 20 секунд на ответ, общий счёт и реванш. В Spike Rush у игрока 2 сердца, ошибка или таймаут отнимают сердце, редкие ответы дают опыт и дополнительное сердце, побеждает последний выживший. В «Рейтинге и лигах» — шесть дивизионов по личному лучшему забегу и история комнат, а в магазине звёзды за забеги можно тратить на косметические скины.'
     },
     {
       q: 'SpikeDaily — официальная игра Geometry Dash?',
@@ -2816,8 +2869,28 @@ const TIER_COLORS = {
   nothing: '#52649E', easy: '#86FF4F', normal: '#43F4FF', hard: '#FFE14D',
   harder: '#FF9D2E', insane: '#FF7272', demon: '#FF64DC'
 };
+const SHOP_SKINS = [
+  { id: 'sunset', name: 'Sunset Cube', price: 40, palette: ['#FF9A4D', '#FF4D6D', '#4A0D2A', '#FFF3E0'] },
+  { id: 'ocean', name: 'Ocean Cube', price: 70, palette: ['#3DF5FF', '#1B5CFF', '#061B4D', '#FFFFFF'] },
+  { id: 'shadow', name: 'Shadow Cube', price: 110, palette: ['#6B7280', '#111827', '#030712', '#E5E7EB'] },
+  { id: 'rainbow', name: 'Rainbow Cube', price: 160, palette: ['#FFE14D', '#FF64DC', '#3D1A78', '#FFFFFF'] }
+];
 const CUBE_PALETTES = { hero: ['#7DFF4F', '#2FA61B', '#0B3515', '#FFFFFF'] };
 E.SKINS.forEach(s => { CUBE_PALETTES[s.id] = s.palette; });
+SHOP_SKINS.forEach(s => { CUBE_PALETTES[s.id] = s.palette; });
+function bestStreakNow() {
+  const sk = E.computeStreakState(state.days || {}, E.todayNumber());
+  return Math.max(state.streakBest || 0, sk.best || 0);
+}
+function skinIsUnlocked(id) {
+  if (!id || id === 'hero') return true;
+  if (SHOP_SKINS.some(s => s.id === id)) return (state.ownedSkins || []).indexOf(id) !== -1;
+  return E.unlockedSkins(bestStreakNow()).some(s => s.id === id && s.unlocked);
+}
+function activeCubeId() {
+  const id = state && state.activeSkin;
+  return id && id !== 'hero' && skinIsUnlocked(id) ? id : 'hero';
+}
 
 function logoMark(cls) {
   return '<svg class="logo-mark ' + (cls || '') + '" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
@@ -2831,7 +2904,8 @@ function logoMark(cls) {
     '</svg>';
 }
 function cubeSvg(paletteId, cls) {
-  const p = CUBE_PALETTES[paletteId] || CUBE_PALETTES.hero;
+  const resolved = paletteId === 'hero' ? activeCubeId() : paletteId;
+  const p = CUBE_PALETTES[resolved] || CUBE_PALETTES.hero;
   return '<svg class="cube-svg ' + (cls || '') + '" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
     '<rect x="3" y="3" width="58" height="58" fill="' + p[2] + '"/>' +
     '<rect x="7" y="7" width="50" height="50" fill="' + p[0] + '" stroke="#07071A" stroke-width="3"/>' +
@@ -2873,7 +2947,8 @@ let modalOnClose = null;
 function makeDefaultState() {
   return {
     v: 1, playerId: 'sd_' + randHex(8), created: new Date().toISOString(),
-    sound: true, reminder: false, cookieOk: false,
+    sound: true, music: true, reminder: false, cookieOk: false,
+    stars: 0, ownedSkins: [], activeSkin: 'hero', mpHistory: [],
     days: {}, endless: {}, collection: {}, rejects: {}, proposals: [],
     streakBest: 0, lastResult: null, fromCookie: false
   };
@@ -2897,6 +2972,11 @@ function normalizeState(parsed) {
   s.rejects = s.rejects && typeof s.rejects === 'object' ? s.rejects : {};
   s.proposals = Array.isArray(s.proposals) ? s.proposals.slice(-30) : [];
   s.sound = s.sound !== false;
+  s.music = s.music !== false;
+  s.stars = Math.max(0, Math.floor(Number(s.stars) || 0));
+  s.ownedSkins = Array.isArray(s.ownedSkins) ? s.ownedSkins.filter(x => typeof x === 'string') : [];
+  s.activeSkin = typeof s.activeSkin === 'string' && s.activeSkin ? s.activeSkin : 'hero';
+  s.mpHistory = Array.isArray(s.mpHistory) ? s.mpHistory.slice(-40) : [];
   s.reminder = !!s.reminder;
   s.cookieOk = !!s.cookieOk;
   s.streakBest = Math.max(0, Number(s.streakBest) || 0);
@@ -2919,6 +2999,7 @@ function loadState() {
       s.fromCookie = true;
       s.playerId = b.pid || s.playerId;
       s.sound = b.s !== 0;
+      s.music = b.m !== 0;
       s.reminder = !!b.r;
       s.cookieOk = !!b.c;
       s.streakBest = Number(b.b) || 0;
@@ -2937,7 +3018,7 @@ function writeCookieBackup() {
     const counted = Object.keys(state.days).filter(d => state.days[d] && state.days[d].dailyCounted).map(Number).sort((a, b) => a - b).slice(-150);
     const sk = E.computeStreakState(state.days, E.todayNumber());
     const payload = {
-      v: 1, s: state.sound ? 1 : 0, r: state.reminder ? 1 : 0, c: state.cookieOk ? 1 : 0,
+      v: 1, s: state.sound ? 1 : 0, m: state.music !== false ? 1 : 0, r: state.reminder ? 1 : 0, c: state.cookieOk ? 1 : 0,
       b: Math.max(state.streakBest || 0, sk.best), d: counted.map(d => [d, state.days[d].bestScore == null ? null : state.days[d].bestScore]),
       pid: state.playerId
     };
@@ -3120,9 +3201,9 @@ function handleReminderToggle() {
 }
 
 function toggleBtnHTML(kind, on) {
-  const attr = kind === 'sound' ? 'data-sound-toggle' : 'data-reminder-toggle';
-  const action = kind === 'sound' ? 'toggle-sound' : 'toggle-reminder';
-  const label = kind === 'sound' ? 'Звук' : 'Напоминание';
+  const attr = kind === 'sound' ? 'data-sound-toggle' : (kind === 'music' ? 'data-music-toggle' : 'data-reminder-toggle');
+  const action = kind === 'sound' ? 'toggle-sound' : (kind === 'music' ? 'toggle-music' : 'toggle-reminder');
+  const label = kind === 'sound' ? 'Звук' : (kind === 'music' ? 'Музыка' : 'Напоминание');
   return '<button class="toggle-btn' + (on ? ' is-on' : '') + '" type="button" data-action="' + action + '" ' + attr + ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + label + ': ' + (on ? 'включено' : 'выключено') + '">' +
     '<span class="toggle-track" aria-hidden="true"><i></i></span><span class="toggle-text">' + (on ? 'Включено' : 'Выключено') + '</span></button>';
 }
@@ -3184,8 +3265,9 @@ function openDrawer() {
   lastFocusedBeforeDrawer = document.activeElement;
   const on = !!state.sound;
   const links = [
-    ['#/', 'Главная', ''], ['#/play', 'Забег дня', 'play'], ['#/multiplayer', 'Комната друзей', 'multiplayer'], ['#/unlimited', 'Бесконечные забеги', 'unlimited'],
-    ['#/archive', 'Архив', 'archive'], ['#/collection', 'Коллекция', 'collection'], ['#/modes', 'Режимы', 'modes']
+    ['#/', 'Главная', ''],     ['#/play', 'Забег дня', 'play'], ['#/multiplayer', 'Комната друзей', 'multiplayer'], ['#/unlimited', 'Бесконечные забеги', 'unlimited'],
+    ['#/archive', 'Архив', 'archive'], ['#/collection', 'Коллекция', 'collection'], ['#/leaderboard', 'Рейтинг и лиги', 'leaderboard'],
+    ['#/shop', 'Магазин скинов', 'shop'], ['#/modes', 'Режимы', 'modes']
   ];
   const helpLinks = [
     ['#/how-to-play', 'Как играть', 'howToPlay'], ['#/how-scoring-works', 'Как считаются очки', 'howScoring'],
@@ -3199,10 +3281,11 @@ function openDrawer() {
       '<nav class="drawer-nav" aria-label="Разделы сайта"><p class="drawer-caption">Играть</p>' + linkHTML(links) + '<p class="drawer-caption">Справка</p>' + linkHTML(helpLinks) + '</nav>' +
       '<div class="drawer-settings"><p class="drawer-caption">Настройки</p>' +
         '<div class="drawer-row"><span>' + icon('sound-on') + ' Звук</span>' + toggleBtnHTML('sound', on) + '</div>' +
+        '<div class="drawer-row"><span>' + icon('music-on') + ' Музыка</span>' + toggleBtnHTML('music', state.music !== false) + '</div>' +
         '<div class="drawer-row"><span>' + icon('bell') + ' Напоминания</span>' + toggleBtnHTML('remind', isReminderOn()) + '</div>' +
         '<p class="drawer-note">Напоминание работает, пока вкладка открыта. Фоновые пуши — в полной версии.</p>' +
       '</div>' +
-      '<div class="drawer-lang"><span class="lang-chip">RU</span><span>English-версия — в полной версии (v4)</span></div>' +
+      '<div class="drawer-lang"><span class="lang-chip">RU</span><span>Язык интерфейса: русский</span></div>' +
       '<div class="drawer-foot"><span>SpikeDaily · офлайн-MVP v0.1</span><a href="#/quiz-geometry-dash">Викторина Geometry Dash</a></div>' +
     '</aside>';
   root.hidden = false; drawerOpen = true;
@@ -3242,35 +3325,31 @@ function openLeaveModal(targetHash) {
 function infoModalContent(key) {
   if (key === 'spike-rush') {
     return {
-      title: 'Spike Rush — мультиплеер полной версии',
-      html: '<p class="modal-text">В офлайн-MVP мультиплеера нет: для комнат нужен сервер и WebSocket. Вот как устроен Spike Rush в полной версии.</p>' +
-        '<ul class="prose-list"><li><b>2–16 игроков</b> в кругу передают шип с скрытым фитилём от 10 до 30 секунд.</li>' +
-        '<li>У кого шип взорвался — тот теряет сердце. Старт с <b>2 сердцами</b>, максимум — <b>5</b>.</li>' +
-        '<li>Чем реже ответ, тем полнее шкала опыта. Полная шкала даёт дополнительное сердце.</li>' +
-        '<li>Последний выживший побеждает. В рейтинговых играх — <b>Elo от 1000</b> и топ-100.</li>' +
-        '<li>Комнаты по коду и публичные, чат с модерацией, реконнект при обрыве связи.</li></ul>'
+      title: 'Spike Rush — режим комнаты друзей',
+      html: '<p class="modal-text">Spike Rush запускается в комнате друзей: хост выбирает режим в лобби и нажимает «Начать забег».</p>' +
+        '<ul class="prose-list"><li>Старт с <b>2 сердцами</b>, максимум — <b>5</b>.</li><li>Ошибка или таймаут отнимают сердце.</li><li>Каждый принятый ответ даёт опыт; полная шкала 100 добавляет сердце.</li><li>Последний выживший побеждает; после финиша доступен реванш.</li></ul>'
     };
   }
   if (key === 'leagues') {
     return {
-      title: 'Лиги и рейтинг — полная версия',
-      html: '<p class="modal-text">В офлайн-MVP рейтинга нет: таблицы требуют сервера. В полной версии появятся шесть дивизионов.</p>' +
+      title: 'Рейтинг и дивизионы',
+      html: '<p class="modal-text">В разделе «Рейтинг и лиги» собраны личные рекорды на этом устройстве и история комнат друзей.</p>' +
         '<p class="league-chain">Cube → Ship → Ball → UFO → Wave → Spider</p>' +
-        '<ul class="prose-list"><li>Недельная лига — стол из 30 игроков.</li><li>Топ-7 поднимаются в следующий дивизион, нижние 5 опускаются.</li><li>Пересчёт — по понедельникам; общий лидерборд — топ игроков.</li><li>Друзья, групповые доски по коду и челлендж-ссылки на день.</li></ul>'
+        '<ul class="prose-list"><li>Дивизион определяется по лучшему забегу.</li><li>Лучшие результаты дней, бесконечных и комнат собираются в одну таблицу.</li><li>Звёзды за забеги можно тратить в магазине скинов.</li></ul>'
     };
   }
   if (key === 'shop') {
     return {
-      title: 'Магазин — полная версия',
-      html: '<p class="modal-text">В MVP магазина нет — рекламы здесь тоже нет.</p>' +
-        '<p class="modal-text">В полной версии появится разовая покупка «убрать рекламу» и косметические наборы. Покупки не влияют на очки, редкость ответов и серию.</p>'
+      title: 'Магазин скинов',
+      html: '<p class="modal-text">Звёзды начисляются за завершённые забеги: 1 звезда за каждые 10 очков, минимум 1.</p>' +
+        '<p class="modal-text">Косметические скины не влияют на очки, редкость ответов и серию. Рекламы и реальных платежей в игре нет.</p>'
     };
   }
   if (key === 'server') {
     return {
-      title: 'Что требует сервера',
-      html: '<p class="modal-text">Офлайн-файл умеет всё, что не требует других игроков: забег дня, таймер, очки, коллекцию, архив, бесконечные забеги и серию.</p>' +
-        '<ul class="prose-list"><li><b>Spike Rush:</b> комнаты 2–16 игроков, скрытый фитиль, Elo, топ-100.</li><li><b>Лиги:</b> шесть дивизионов и недельные столы по 30 игроков.</li><li><b>Социальное:</b> друзья, доски по коду, рейтинг, напоминания-пуши.</li><li><b>Аккаунты и PWA:</b> синхронизация между устройствами, установка на экран, магазин.</li></ul>'
+      title: 'Комната друзей',
+      html: '<p class="modal-text">Комната друзей и Spike Rush работают через Supabase Realtime: 2–16 игроков подключаются по коду или ссылке.</p>' +
+        '<ul class="prose-list"><li>Классика: 7 одинаковых вопросов, побеждает сумма очков.</li><li>Spike Rush: сердца, опыт и выживание.</li><li>Глобальный рейтинг, аккаунты и фоновые push-уведомления — в следующих версиях.</li></ul>'
     };
   }
   return null;
@@ -3756,6 +3835,8 @@ function finishRun() {
 
   const sk = E.computeStreakState(state.days, today);
   state.streakBest = Math.max(state.streakBest || 0, sk.best);
+  const starsEarned = Math.max(1, Math.floor(run.score / 10));
+  state.stars = Math.max(0, Math.floor(Number(state.stars) || 0)) + starsEarned;
   let challengeOutcome = null;
   if (run.challenge) {
     const mine = officialBest, theirs = Number(run.challenge.score) || 0;
@@ -3772,7 +3853,7 @@ function finishRun() {
     countsForStreak: countsForStreak, rescued: rescued, cohort: cohort,
     challenge: run.challenge ? Object.assign({}, run.challenge) : null, challengeOutcome: challengeOutcome,
     streak: { current: sk.current, best: Math.max(state.streakBest, sk.best), todayDone: sk.todayDone, canRescue: sk.canRescue, yestDone: sk.yestDone },
-    topRejected: topRejected, newCollection: newCollection
+    topRejected: topRejected, newCollection: newCollection, starsEarned: starsEarned
   };
   state.lastResult = result;
   saveState();
@@ -3880,6 +3961,7 @@ function resultsPageHTML() {
         '<div class="result-progress-label" id="resultProgressLabel">' + esc(prog.label) + '</div>' +
         '<div class="result-subline"><span class="result-score"><strong>' + r.score + '</strong> из ' + E.MAX_SCORE + ' ' + pointsWord(E.MAX_SCORE) + '</span>' +
           '<span class="rank-badge tier-' + rank.cls + '">Ранг: ' + esc(rank.name) + '</span>' +
+          (r.starsEarned ? '<span class="chip chip-task">+' + r.starsEarned + ' ★ в магазин</span>' : '') +
           (passed ? '<span class="status-badge is-done">' + icon('check') + ' Уровень пройден</span>' : '<span class="status-badge is-fail">' + icon('close') + ' Уровень не пройден</span>') +
         '</div>' +
         '<div class="result-bar" role="img" aria-label="Пройдено ' + prog.percent + ' процентов уровня' + (prog.overflow > 0 ? '; сверх ста очков: ' + prog.overflow : '') + '">' +
@@ -4221,11 +4303,10 @@ function modeCards() {
     { key: 'endless', icon: 'infinity', title: 'Бесконечные забеги', text: 'Нумерованная серия из семи вопросов. Новый номер каждый день, ссылка ?run=N остаётся рабочей.', status: 'live', href: '#/play/endless/' + today, cta: 'Забег №' + today },
     { key: 'archive', icon: 'archive', title: 'Архив', text: 'Все прошедшие дни с даты запуска. Вчерашний день можно пройти и спасти серию.', status: 'live', href: '#/archive', cta: 'Открыть архив' },
     { key: 'collection', icon: 'collection', title: 'Коллекция', text: 'Принятые ответы с датой первого открытия и семь иконок кубика за лучшую серию.', status: 'live', href: '#/collection', cta: 'Смотреть коллекцию' },
-    { key: 'multiplayer', icon: 'user', title: 'Комната друзей', text: 'Собери 2–8 друзей по коду или ссылке: одинаковые 7 вопросов, 20 секунд на ответ, общий счёт и реванш.', status: 'live', href: '#/multiplayer', cta: 'Создать комнату' },
-    { key: 'spike-rush', icon: 'swords', title: 'Spike Rush', text: 'Мультиплеер на 2–16 игроков: передавай шип со скрытым фитилём, собирай сердца и останься последним.', status: 'soon', info: 'spike-rush', cta: 'Что за режим?' },
-    { key: 'leagues', icon: 'trophy', title: 'Лиги и рейтинг', text: 'Шесть дивизионов, недельные столы по 30 игроков и топ-100 сильнейших.', status: 'soon', info: 'leagues', cta: 'Подробнее' },
-    { key: 'friends', icon: 'user', title: 'Друзья и доски', text: 'Инвайт-ссылки, друзья до 100 человек и групповые доски по коду до 100 участников.', status: 'soon', info: 'server', cta: 'Что нужно?' },
-    { key: 'shop', icon: 'shop', title: 'Магазин', text: 'Разовая покупка «убрать рекламу» и косметика. В MVP рекламы и магазина нет.', status: 'soon', info: 'shop', cta: 'Подробнее' }
+    { key: 'multiplayer', icon: 'user', title: 'Комната друзей', text: 'Собери 2–16 друзей по коду или ссылке: одинаковые 7 вопросов, 20 секунд на ответ, общий счёт и реванш.', status: 'live', href: '#/multiplayer', cta: 'Создать комнату' },
+    { key: 'spike-rush', icon: 'swords', title: 'Spike Rush', text: 'Режим выживания в комнате друзей: 2 сердца, ошибка или таймаут отнимают сердце, редкие ответы дают опыт и дополнительное сердце. Побеждает последний выживший.', status: 'live', href: '#/multiplayer', cta: 'Выбрать в комнате' },
+    { key: 'leagues', icon: 'trophy', title: 'Рейтинг и лиги', text: 'Шесть дивизионов по лучшему забегу, личные рекорды дней, бесконечных и история комнат друзей.', status: 'live', href: '#/leaderboard', cta: 'Открыть рейтинг' },
+    { key: 'shop', icon: 'shop', title: 'Магазин скинов', text: 'Покупай косметические кубики за звёзды, которые дают завершённые забеги, и выбирай активный скин.', status: 'live', href: '#/shop', cta: 'Открыть магазин' }
   ];
 }
 function modeCardHTML(m) {
@@ -4516,13 +4597,13 @@ function aboutPageHTML() {
     '<div class="about-layout"><div class="prose-panel">' +
       '<h2>Что это такое</h2><p>SpikeDaily — бесплатная браузерная игра-викторина. Вместо теста с четырьмя вариантами ты сам пишешь ответ в поле ввода. Чем реже игроки называют ответ, тем больше очков он приносит, а сумма очков превращается в шкалу прохождения уровня от 0% до 100%.</p>' +
       '<h2>Почему «SpikeDaily»</h2><p>Spike — шип, главное препятствие Geometry Dash, Daily — ежедневный формат. Название, логотип, персонажи, интерфейс, тексты, вопросы и звуки придуманы специально для этого проекта. Сайт опубликован на GitHub Pages: <code>san4ik-nan4ik.github.io/spikedaily/</code> — и при этом продолжает работать как один автономный HTML-файл.</p>' +
-      '<h2>Что уже работает</h2><ul class="prose-list"><li>Забег дня из семи промптов с таймером 20 секунд, очками и тирами.</li><li>Шкала 0–100% с бонусом «100% + N очков» сверх ста.</li><li>Результаты, разбор ответов, шаринг картинкой 1080×1080 и вызов другу ссылкой.</li><li>Серия дней, спасение вчерашнего дня, коллекция, архив и бесконечные забеги <code>?run=N</code>.</li><li>Комната друзей по коду: 2–8 игроков, одинаковые 7 вопросов, общий счёт и реванш через Supabase Realtime.</li><li>Яркая аркадная графика в духе Geometry Dash, синтезированные звуки WebAudio и адаптив под телефон, планшет и компьютер.</li></ul>' +
-      '<h2>Честно о границах MVP</h2><p>Одиночные режимы собраны в один HTML-файл и работают без сервера: прогресс хранится в браузере, а сравнение с игроками считается детерминированной демо-выборкой, а не реальными пользователями. Для комнаты друзей используется публичный Realtime-канал Supabase. Spike Rush, лиги, общий рейтинг, PWA, магазин и аккаунты запланированы в полной версии.</p>' +
+      '<h2>Что уже работает</h2><ul class="prose-list"><li>Забег дня из семи промптов с таймером 20 секунд, очками и тирами.</li><li>Шкала 0–100% с бонусом «100% + N очков» сверх ста.</li><li>Результаты, разбор ответов, шаринг картинкой 1080×1080 и вызов другу ссылкой.</li><li>Серия дней, спасение вчерашнего дня, коллекция, архив и бесконечные забеги <code>?run=N</code>.</li><li>Комната друзей по коду на 2–16 игроков и режим Spike Rush с сердцами и опытом через Supabase Realtime.</li><li>Рейтинг с шестью дивизионами по личным рекордам и магазин косметических скинов за звёзды.</li><li>Яркая аркадная графика в духе Geometry Dash, оригинальная фоновая музыка и звуки WebAudio, адаптив под телефон, планшет и компьютер.</li></ul>' +
+      '<h2>Честно о границах</h2><p>Одиночные режимы, рейтинг и магазин работают локально в одном HTML-файле: прогресс хранится в браузере, а сравнение с игроками считается демонстрационной моделью. Комната друзей и Spike Rush используют Supabase Realtime. Глобальный рейтинг между устройствами, аккаунты, PWA и фоновые push-уведомления — в следующих версиях.</p>' +
       '<h2>Оригинальные ассеты</h2><p>Вся графика нарисована средствами HTML, CSS и SVG; звуки синтезируются через WebAudio. Встроенные шрифты Russo One и Play распространяются по лицензии SIL Open Font License. Названия уровней, имена создателей и композиторов используются только как текстовые факты в вопросах викторины.</p>' +
       '<div class="disclaimer-box"><h2>Дисклеймер</h2><p>Неофициальный фанатский проект. Не является продуктом Geometry Dash и не одобрен RobTop Games. Все названия уровней и имена авторов принадлежат их правообладателям.</p></div>' +
     '</div>' +
-    '<aside class="about-aside"><div class="side-card"><h2>Коротко о проекте</h2><dl class="fact-list"><div><dt>Формат</dt><dd>Ежедневная браузерная викторина</dd></div><div><dt>Вопросов в забеге</dt><dd>7</dd></div><div><dt>Время на ответ</dt><dd>20 секунд</dd></div><div><dt>Очков за забег</dt><dd>0–210</dd></div><div><dt>Промптов в пуле</dt><dd>' + D.PROMPTS.length + '</dd></div><div><dt>Принятых ответов</dt><dd>' + TOTAL_ANSWERS + '</dd></div><div><dt>Версия</dt><dd>офлайн-MVP 0.1</dd></div></dl></div>' +
-      '<div class="side-card"><h2>Что дальше</h2><ol class="roadmap"><li><b>v2.</b> Сервер, аккаунты, живые значения редкости, лиги, друзья, рейтинг, PWA.</li><li><b>v3.</b> Spike Rush: комнаты 2–16 игроков, Elo, топ-100.</li><li><b>v4.</b> RU/EN, SEO-страницы, аналитика по согласию, магазин.</li></ol></div></aside></div>' +
+    '<aside class="about-aside"><div class="side-card"><h2>Коротко о проекте</h2><dl class="fact-list"><div><dt>Формат</dt><dd>Ежедневная браузерная викторина</dd></div><div><dt>Вопросов в забеге</dt><dd>7</dd></div><div><dt>Время на ответ</dt><dd>20 секунд</dd></div><div><dt>Очков за забег</dt><dd>0–210</dd></div><div><dt>Промптов в пуле</dt><dd>' + D.PROMPTS.length + '</dd></div><div><dt>Принятых ответов</dt><dd>' + TOTAL_ANSWERS + '</dd></div><div><dt>Версия</dt><dd>веб-версия 0.2</dd></div></dl></div>' +
+      '<div class="side-card"><h2>Что дальше</h2><ol class="roadmap"><li><b>Сейчас.</b> Забег дня, архив, коллекция, комната друзей, Spike Rush, рейтинг и магазин скинов.</li><li><b>Дальше.</b> Глобальный рейтинг и аккаунты, живые значения редкости, PWA и фоновые уведомления.</li><li><b>Потом.</b> RU/EN, аналитика по согласию и расширенная косметика.</li></ol></div></aside></div>' +
     '<div class="panel cta-panel"><div><h2>Сыграть прямо сейчас</h2><p>Один забег занимает меньше двух минут.</p></div><a class="btn btn-primary btn-lg" href="#/play">' + icon('bolt') + ' Начать забег дня</a></div>' +
   '</div></section>';
 }
@@ -4532,16 +4613,16 @@ function privacyPageHTML() {
   return '<section class="page"><div class="wrap">' +
     pageHeroHTML('Приватность', 'Политика конфиденциальности', 'Коротко: SpikeDaily не собирает персональные данные, не использует аналитику и рекламу. Всё, что нужно для игры, хранится в твоём браузере.') +
     '<div class="prose-panel privacy-prose">' +
-      '<h2>1. Какие данные хранятся на устройстве</h2><p>Игра сохраняет локально только игровой прогресс: анонимный идентификатор игрока, серию дней и результаты забегов, коллекцию принятых ответов, отклонённые ответы для блока «Чаще всего не засчитали сегодня», настройки звука и напоминаний, согласие на cookie-уведомление и тексты предложенных промптов. Для этого используются <code>localStorage</code> (ключ <code>spikedaily_v1</code>) и резервная функциональная cookie <code>sd_bak</code>.</p>' +
-      '<h2>2. Чего мы не собираем</h2><ul class="prose-list"><li>Имени, адреса электронной почты, телефона и других контактных данных.</li><li>Аккаунтов и паролей — в офлайн-версии их просто нет.</li><li>Аналитики, рекламных идентификаторов и трекеров.</li><li>Содержимого других сайтов и твоих файлов.</li></ul>' +
-      '<h2>3. Передача данных</h2><p>Офлайн-версия не отправляет игровые данные на сервер: весь HTML, CSS, JavaScript, графика и шрифты находятся в одном файле. Встроенные шрифты исключают запросы к внешним шрифтовым сервисам. Ссылки на другие разделы ведут внутрь этого же файла.</p>' +
+      '<h2>1. Какие данные хранятся на устройстве</h2><p>Игра сохраняет локально только игровой прогресс: анонимный идентификатор игрока, серию дней и результаты забегов, коллекцию принятых ответов, отклонённые ответы для блока «Чаще всего не засчитали сегодня», настройки звука, музыки и напоминаний, звёзды, купленные скины, историю комнат друзей, согласие на cookie-уведомление и тексты предложенных промптов. Для этого используются <code>localStorage</code> (ключ <code>spikedaily_v1</code>) и резервная функциональная cookie <code>sd_bak</code>.</p>' +
+      '<h2>2. Чего мы не собираем</h2><ul class="prose-list"><li>Имени, адреса электронной почты, телефона и других контактных данных.</li><li>Аккаунтов и паролей — в этой версии их просто нет.</li><li>Аналитики, рекламных идентификаторов и трекеров.</li><li>Содержимого других сайтов и твоих файлов.</li></ul>' +
+      '<h2>3. Передача данных</h2><p>Одиночные режимы, рейтинг и магазин работают без сервера: HTML, CSS, JavaScript, графика, музыка и шрифты находятся в одном файле, а встроенные шрифты исключают запросы к внешним шрифтовым сервисам. Если ты открываешь комнату друзей или Spike Rush, имя, код комнаты, прогресс, очки и сердца передаются другим участникам комнаты через публичный Realtime-канал Supabase; без запуска комнаты эти данные не отправляются.</p>' +
       '<h2>4. Cookie-баннер</h2><p>Баннер сообщает о необходимой функциональной cookie <code>sd_bak</code>, которая страхует серию и результаты, если localStorage недоступен. Аналитических и рекламных cookie в MVP нет. Отказ от функциональной cookie возможен через очистку данных сайта в браузере, но тогда прогресс может не сохраниться.</p>' +
       '<h2>5. Уведомления</h2><p>Напоминание о новом дне включается только по твоему нажатию и только после разрешения браузера. В офлайн-MVP уведомление сработает, пока открыта вкладка; фоновые push-уведомления появятся в полной версии вместе с сервером.</p>' +
-      '<h2>6. Удаление данных</h2><p>Открой <a href="#/settings">Настройки → Сбросить прогресс</a> или очисти данные сайта в браузере. После сброса остаются только выбранный звук и согласие на cookie-уведомление; новая серия и коллекция начинаются с нуля.</p>' +
-      '<h2>7. Дети</h2><p>Контент рассчитан на широкую аудиторию, включая детей от 6 лет. Персональные данные не собираются, чата и публикации пользовательского контента в офлайн-версии нет. В полной версии появятся модерация ников и чата.</p>' +
-      '<h2>8. Полная версия</h2><p>При запуске серверной версии появятся аккаунты (в том числе вход через Google), серверное хранение результатов, лиги и мультиплеер. Для них будет отдельная политика: удаление аккаунта без следа, при этом обезличенные ответы могут сохраняться в агрегированной статистике. Аналитика и реклама — только по согласию.</p>' +
-      '<h2>9. Изменения</h2><p>При изменении правил хранения данных обновим эту страницу и дату ниже. Офлайн-файл не собирает данные скрытно: его исходный код можно открыть в любом текстовом редакторе.</p>' +
-      '<p class="fine">Редакция офлайн-MVP: 27 декабря 2026 года.</p>' +
+      '<h2>6. Удаление данных</h2><p>Открой <a href="#/settings">Настройки → Сбросить прогресс</a> или очисти данные сайта в браузере. После сброса остаются только настройки звука и музыки и согласие на cookie-уведомление; новая серия, коллекция, звёзды, скины и история комнат начинаются с нуля.</p>' +
+      '<h2>7. Дети</h2><p>Контент рассчитан на широкую аудиторию, включая детей от 6 лет. Персональные данные не собираются, чата и публикации пользовательского контента в этой версии нет: в комнате друзей показывается только введённый ник и игровой прогресс. Если появится чат, для него будет модерация.</p>' +
+      '<h2>8. Глобальный рейтинг и аккаунты</h2><p>Сейчас рейтинг и магазин хранятся только на устройстве, а комната друзей использует публичный Realtime-канал Supabase без аккаунтов. Если появятся аккаунты и глобальный рейтинг, для них будет отдельная политика: удаление аккаунта без следа, при этом обезличенные ответы могут сохраняться в агрегированной статистике. Аналитика и реклама — только по согласию.</p>' +
+      '<h2>9. Изменения</h2><p>При изменении правил хранения данных обновим эту страницу и дату ниже. Файл игры не собирает данные скрытно: его исходный код можно открыть в любом текстовом редакторе.</p>' +
+      '<p class="fine">Редакция веб-версии 0.2.</p>' +
     '</div>' +
   '</div></section>';
 }
@@ -4557,11 +4638,12 @@ function settingsPageHTML() {
   const playedDays = Object.keys(state.days).length;
   const validCollect = collectedKeysValid().length;
   return '<section class="page"><div class="wrap">' +
-    pageHeroHTML('Настройки', 'Звук, напоминания и данные', 'Всё хранится локально. Здесь можно включить или выключить звук и напоминания, а также сбросить прогресс.') +
+    pageHeroHTML('Настройки', 'Музыка, звук и напоминания', 'Всё хранится локально. Здесь можно включить или выключить фоновую музыку, звуки и напоминания, а также сбросить прогресс.') +
     '<div class="settings-layout"><div class="side-card settings-card"><h2>Интерфейс и звук</h2>' +
+      '<div class="setting-row"><div><strong>Фоновая музыка</strong><p>Оригинальный синтезированный аркадный трек. Запускается после первого действия и запоминается.</p></div>' + toggleBtnHTML('music', state.music !== false) + '</div>' +
       '<div class="setting-row"><div><strong>Звук</strong><p>Короткие синтезированные сигналы прыжка, успеха и провала. Выбор запоминается.</p></div>' + toggleBtnHTML('sound', !!state.sound) + '</div>' +
       '<div class="setting-row"><div><strong>Напоминание о новом дне</strong><p>' + esc(notif) + '</p></div>' + toggleBtnHTML('remind', isReminderOn()) + '</div>' +
-      '<div class="setting-row"><div><strong>Язык</strong><p>Сейчас доступен русский. English-версия и переключатель языка запланированы в полной версии (v4).</p></div><span class="lang-chip">RU</span></div>' +
+      '<div class="setting-row"><div><strong>Язык</strong><p>Язык интерфейса и вопросов — русский. Английские названия уровней, авторов и композиторов принимаются как есть.</p></div><span class="lang-chip">RU</span></div>' +
     '</div>' +
     '<div class="side-card settings-card"><h2>Данные на устройстве</h2>' +
       '<dl class="fact-list"><div><dt>Анонимный id</dt><dd><code>' + esc(state.playerId) + '</code></dd></div><div><dt>Дней в истории</dt><dd>' + playedDays + '</dd></div><div><dt>Ответов в коллекции</dt><dd>' + validCollect + ' / ' + TOTAL_CATALOG + '</dd></div><div><dt>Локальных идей</dt><dd>' + (state.proposals || []).length + '</dd></div><div><dt>Хранилище</dt><dd>' + esc(persisted) + '</dd></div></dl>' +
@@ -4573,19 +4655,19 @@ function settingsPageHTML() {
 function openResetModal() {
   openModal({
     title: 'Сбросить прогресс?', size: 'sm',
-    bodyHTML: '<p class="modal-text">Будут удалены серия, результаты дней и бесконечных забегов, коллекция, отклонённые ответы и локальные идеи промптов. Настройка звука и согласие на cookie сохранятся. Отменить это действие нельзя.</p>',
+    bodyHTML: '<p class="modal-text">Будут удалены серия, результаты дней и бесконечных забегов, коллекция, отклонённые ответы, локальные идеи промптов, звёзды, купленные скины и история комнат друзей. Настройки звука, музыки и согласие на cookie сохранятся. Отменить это действие нельзя.</p>',
     footerHTML: '<button class="btn btn-ghost" type="button" data-action="close-modal">Отмена</button><button class="btn btn-danger" type="button" id="confirmReset">Сбросить прогресс</button>',
     onMount: (m) => { m.querySelector('#confirmReset').addEventListener('click', resetProgress); }
   });
 }
 function resetProgress() {
-  const keepSound = !!state.sound; const keepCookie = !!state.cookieOk;
+  const keepSound = !!state.sound; const keepMusic = state.music !== false; const keepCookie = !!state.cookieOk;
   clearRunTimers(); stopCountdownTimer(); window.clearTimeout(reminderTimeout);
   activeRun = null; pendingChallenge = null; pendingLeaveHash = null; collectionFilter = 'all'; archiveExpanded = false; unlimitedExpanded = false;
-  const fresh = makeDefaultState(); fresh.sound = keepSound; fresh.cookieOk = keepCookie; fresh.reminder = false;
+  const fresh = makeDefaultState(); fresh.sound = keepSound; fresh.music = keepMusic; fresh.cookieOk = keepCookie; fresh.reminder = false;
   state = fresh;
   try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); storageOk = true; } catch (e) { storageOk = false; }
-  writeCookieBackup(); updateSoundUI(); updateReminderUI();
+  writeCookieBackup(); updateSoundUI(); updateMusicUI(); updateReminderUI();
   closeModal({ restoreFocus: false });
   toast('Прогресс сброшен. Новый старт!');
   if (currentRoute.name === 'result') { if (location.hash === '#/' ) renderRoute(); else location.hash = '#/'; }
@@ -4593,16 +4675,7 @@ function resetProgress() {
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
-/* ---------- Рейтинг (полная версия) ---------- */
-function leaderboardPageHTML() {
-  const sk = E.computeStreakState(state.days, E.todayNumber());
-  return '<section class="page"><div class="wrap">' +
-    pageHeroHTML('Рейтинг', 'Лидерборд — в полной версии', 'В офлайн-MVP нет сервера, поэтому глобального рейтинга здесь нет. Вот что появится после запуска серверной части.') +
-    '<div class="prose-layout"><div class="prose-panel"><h2>Что будет в рейтинге</h2><ul class="prose-list"><li>Общий топ лучших результатов за день и за всё время.</li><li>Шесть дивизионов лиг: Cube → Ship → Ball → UFO → Wave → Spider.</li><li>Недельные столы из 30 игроков: топ-7 идут вверх, нижние 5 — вниз, пересчёт по понедельникам.</li><li>Рейтинг Spike Rush с Elo от 1000 и топ-100.</li><li>Друзья и групповые доски по коду.</li></ul><p>А пока твой личный рекорд хранится на этом устройстве: текущая серия — <b>' + sk.current + ' ' + daysWord(sk.current) + '</b>, лучшая — <b>' + bestStreakValue() + ' ' + daysWord(bestStreakValue()) + '</b>.</p></div>' +
-    '<aside class="scoring-aside"><div class="side-card"><h2>Что доступно сейчас</h2><div class="link-list"><a href="#/archive">Архив дней ' + icon('arrow-right') + '</a><a href="#/collection">Коллекция ' + icon('arrow-right') + '</a><a href="#/unlimited">Бесконечные забеги ' + icon('arrow-right') + '</a></div></div></aside></div>' +
-    '<div class="panel cta-panel"><div><h2>Пока рейтинг в разработке</h2><p>Забег дня уже работает — и он же основа будущих лиг.</p></div><a class="btn btn-primary btn-lg" href="#/play">' + icon('bolt') + ' Играть</a></div>' +
-  '</div></section>';
-}
+/* Рейтинг и дивизионы реализованы в app-60-extras.js */
 
 /* ---------- 404 ---------- */
 function notFoundPageHTML() {
@@ -4662,7 +4735,7 @@ function landingPageHTML(slug) {
 /* SpikeDaily — комната друзей: Supabase Realtime (Broadcast) или локальный BroadcastChannel. */
 
 const MP_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const MP_MAX_PLAYERS = 8;
+const MP_MAX_PLAYERS = 16;
 const MP_HEARTBEAT_MS = 3000;
 const MP_TIMEOUT_MS = 20000;
 const MP_JOIN_TIMEOUT_MS = 9000;
@@ -4688,6 +4761,7 @@ const MP = {
   stateSig: '',
   players: {},
   round: 1,
+  gameMode: 'classic',
   promptIds: [],
   startSeq: 0,
   race: null,
@@ -4786,7 +4860,7 @@ function mpStopLocalRace() {
 function mpResetRoomFields() {
   MP.transport = null; MP.mode = ''; MP.role = ''; MP.room = ''; MP.hostId = '';
   MP.joined = false; MP.pendingJoin = false; MP.joinDeadline = 0; MP.lastHostMsgAt = 0;
-  MP.stateSig = ''; MP.players = {}; MP.round = 1; MP.promptIds = []; MP.startSeq = 0;
+  MP.stateSig = ''; MP.players = {}; MP.round = 1; MP.gameMode = 'classic'; MP.promptIds = []; MP.startSeq = 0;
   MP.phase = 'idle'; MP.view = 'entry'; MP.connectingCode = ''; MP.lastRosterHTML = '';
 }
 function mpLeaveRoom(opts) {
@@ -4884,7 +4958,7 @@ function mpConnect(room, role, name) {
     MP.joined = role === 'host';
     if (role === 'host') {
       MP.players = {};
-      MP.players[MP.clientId] = { id: MP.clientId, name: MP.name, score: 0, answered: 0, finished: false, online: true, isHost: true, joinedAt: Date.now(), lastSeen: Date.now() };
+      MP.players[MP.clientId] = { id: MP.clientId, name: MP.name, score: 0, answered: 0, finished: false, online: true, isHost: true, hearts: 2, xp: 0, alive: true, joinedAt: Date.now(), lastSeen: Date.now() };
       MP.hostId = MP.clientId;
       MP.phase = 'lobby';
       MP.round = 1;
@@ -4966,16 +5040,23 @@ function mpActionForceResults() {
   mpBroadcastState();
   if (MP.view === 'results') mpRefresh();
 }
+function mpActionSetMode(mode) {
+  if (!mpIsHost() || MP.phase !== 'lobby') return;
+  if (mode !== 'classic' && mode !== 'rush') return;
+  MP.gameMode = mode;
+  mpBroadcastState();
+  mpRefresh();
+}
 
 /* ---------- Протокол хоста ---------- */
 function mpBroadcastState() {
   if (!mpIsHost() || !MP.transport) return;
   const players = Object.keys(MP.players).map(id => {
     const p = MP.players[id];
-    return { id: p.id, name: p.name, score: p.score || 0, answered: p.answered || 0, finished: !!p.finished, online: !!p.online, isHost: id === MP.clientId };
+    return { id: p.id, name: p.name, score: p.score || 0, answered: p.answered || 0, finished: !!p.finished, online: !!p.online, isHost: id === MP.clientId, hearts: p.hearts == null ? 2 : p.hearts, xp: p.xp || 0, alive: p.alive !== false };
   });
   const state = {
-    room: MP.room, hostId: MP.clientId, phase: MP.phase, round: MP.round,
+    room: MP.room, hostId: MP.clientId, phase: MP.phase, round: MP.round, gameMode: MP.gameMode || 'classic',
     promptIds: MP.promptIds.slice(), startSeq: MP.startSeq || 0, players: players
   };
   mpSend('state', { state: state });
@@ -4996,7 +5077,7 @@ function mpHostOnJoin(msg) {
       mpSend('denied', { to: id, reason: 'В комнате уже максимум игроков (' + MP_MAX_PLAYERS + ').' });
       return;
     }
-    p = MP.players[id] = { id: id, name: mpCleanName(msg.name), score: 0, answered: 0, finished: false, online: true, isHost: false, joinedAt: Date.now(), lastSeen: Date.now() };
+    p = MP.players[id] = { id: id, name: mpCleanName(msg.name), score: 0, answered: 0, finished: false, online: true, isHost: false, hearts: 2, xp: 0, alive: true, joinedAt: Date.now(), lastSeen: Date.now() };
   } else {
     p.name = mpCleanName(msg.name || p.name);
     p.lastSeen = Date.now();
@@ -5029,6 +5110,9 @@ function mpHostOnProgress(msg) {
   if (!p) return;
   p.score = Math.max(0, Math.min(E.MAX_SCORE, Math.round(Number(msg.score) || 0)));
   p.answered = Math.max(0, Math.min(E.TOTAL_QUESTIONS, Math.round(Number(msg.answered) || 0)));
+  if (msg.hearts != null) p.hearts = Math.max(0, Math.min(5, Math.round(Number(msg.hearts) || 0)));
+  if (msg.xp != null) p.xp = Math.max(0, Math.min(100, Math.round(Number(msg.xp) || 0)));
+  if (msg.alive != null) p.alive = !!msg.alive;
   p.lastSeen = Date.now();
   p.online = true;
   mpBroadcastState();
@@ -5041,6 +5125,9 @@ function mpHostOnFinish(msg) {
   p.answered = E.TOTAL_QUESTIONS;
   p.finished = true;
   p.online = true;
+  if (msg.hearts != null) p.hearts = Math.max(0, Math.min(5, Math.round(Number(msg.hearts) || 0)));
+  if (msg.xp != null) p.xp = Math.max(0, Math.min(100, Math.round(Number(msg.xp) || 0)));
+  if (msg.alive != null) p.alive = !!msg.alive;
   p.lastSeen = Date.now();
   mpBroadcastState();
   mpCheckAllFinished();
@@ -5066,7 +5153,7 @@ function mpStartRound(fromRematch) {
   }
   if (fromRematch || MP.phase === 'results') MP.round = (MP.round || 1) + 1;
   else MP.round = MP.round || 1;
-  Object.values(MP.players).forEach(p => { p.score = 0; p.answered = 0; p.finished = false; p.lastSeen = Date.now(); if (p.id === MP.clientId) p.online = true; });
+  Object.values(MP.players).forEach(p => { p.score = 0; p.answered = 0; p.finished = false; p.hearts = 2; p.xp = 0; p.alive = true; p.lastSeen = Date.now(); if (p.id === MP.clientId) p.online = true; });
   const seed = 'room|' + MP.room + '|' + MP.round + '|v1';
   MP.promptIds = E.selectPrompts(D.PROMPTS, seed, E.TOTAL_QUESTIONS).map(p => p.id);
   MP.startSeq = (MP.startSeq || 0) + 1;
@@ -5113,13 +5200,14 @@ function mpGuestOnState(state) {
   }
   if (state.hostId !== MP.hostId) return;
   MP.lastHostMsgAt = Date.now();
-  const sig = JSON.stringify(state.players) + '|' + state.phase + '|' + state.round + '|' + state.startSeq + '|' + (state.promptIds || []).join(',');
+  const sig = JSON.stringify(state.players) + '|' + state.phase + '|' + state.round + '|' + (state.gameMode || 'classic') + '|' + state.startSeq + '|' + (state.promptIds || []).join(',');
   const changed = sig !== MP.stateSig;
   MP.stateSig = sig;
   MP.players = {};
   (state.players || []).forEach(p => { MP.players[p.id] = Object.assign({}, p); });
   MP.phase = state.phase;
   MP.round = state.round || 1;
+  MP.gameMode = state.gameMode || 'classic';
   MP.promptIds = (state.promptIds || []).slice();
   MP.startSeq = state.startSeq || 0;
   if (MP.phase === 'lobby') {
@@ -5222,7 +5310,7 @@ function mpEntryHTML() {
     ? 'Онлайн-комната через Supabase Realtime: друзья со своих устройств подключаются по коду или ссылке.'
     : 'Сейчас идёт локальный тест комнаты: она работает между вкладками или окнами этого браузера. Для игры с друзьями на разных устройствах подключи Supabase.';
   return '<div class="mp-entry">' +
-    '<div class="mp-status-row"><span class="chip ' + (supabaseOn ? 'chip-task' : 'chip-cat') + '">' + (supabaseOn ? 'Онлайн · Supabase' : 'Локальный тест') + '</span><span class="chip">2–8 игроков</span><span class="chip">7 вопросов</span><span class="chip">20 секунд</span></div>' +
+    '<div class="mp-status-row"><span class="chip ' + (supabaseOn ? 'chip-task' : 'chip-cat') + '">' + (supabaseOn ? 'Онлайн · Supabase' : 'Локальный тест') + '</span><span class="chip">2–16 игроков</span><span class="chip">7 вопросов</span><span class="chip">20 секунд</span></div>' +
     '<p class="lead mp-lead">' + statusText + '</p>' +
     (MP.error ? '<div class="callout callout-warn mp-alert" role="alert">' + icon('info') + '<div><strong>Не получилось</strong><p>' + esc(MP.error) + '</p></div></div>' : '') +
     '<div class="panel mp-panel mp-name-panel"><label class="input-label" for="mpNameInput">Твоё имя в комнате</label><input class="answer-input mp-name-input" id="mpNameInput" name="mpName" maxlength="18" value="' + esc(MP.name || mpSavedName()) + '" placeholder="Например: Саня" autocomplete="off" spellcheck="false"></div>' +
@@ -5230,7 +5318,7 @@ function mpEntryHTML() {
       '<div class="panel mp-panel"><h2>Создать комнату</h2><p>Ты станешь хостом и получишь код. Друзья подключатся по ссылке или коду.</p><button class="btn btn-primary btn-lg btn-block" type="button" data-action="mp-create">' + icon('plus') + ' Создать комнату</button></div>' +
       '<div class="panel mp-panel"><h2>Войти по коду</h2><p>Попроси у друга 5-значный код комнаты.</p><label class="input-label" for="mpCodeInput">Код комнаты</label><input class="answer-input mp-code-input" id="mpCodeInput" name="mpCode" maxlength="6" value="' + esc(MP.entryCode || '') + '" placeholder="Например: K7M2Q" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn btn-cyan btn-lg btn-block" type="button" data-action="mp-join">' + icon('play') + ' Войти в комнату</button></div>' +
     '</div>' +
-    '<div class="panel mp-panel mp-rules"><h2>Как проходит забег друзей</h2><ul class="prose-list"><li>Все получают одинаковые 7 вопросов и 20 секунд на каждый.</li><li>Очки считаются по тем же правилам, что и в одиночном забеге.</li><li>Когда все финишируют, появится общий результат и место каждого.</li><li>Хост может запустить реванш — новый набор из 7 вопросов.</li></ul></div>' +
+    '<div class="panel mp-panel mp-rules"><h2>Как проходит забег друзей</h2><ul class="prose-list"><li>Все получают одинаковые 7 вопросов и 20 секунд на каждый.</li><li>Очки считаются по тем же правилам, что и в одиночном забеге.</li><li>Хост выбирает режим: «Классика» — больше очков, или «Spike Rush» — выживание с сердцами.</li><li>Когда все финишируют, появится общий результат и место каждого.</li><li>Хост может запустить реванш — новый набор из 7 вопросов.</li></ul></div>' +
   '</div>';
 }
 function mpConnectingHTML() {
@@ -5249,12 +5337,28 @@ function mpPlayerRows() {
   if (MP.race) {
     self.score = Math.max(self.score || 0, MP.race.score || 0);
     self.answered = Math.max(self.answered || 0, MP.race.answers.length || 0);
+    self.hearts = MP.race.hearts == null ? 2 : MP.race.hearts;
+    self.xp = MP.race.xp || 0;
+    self.alive = MP.race.alive !== false;
     if (MP.race.phase === 'done') self.finished = true;
   }
   return Object.values(map);
 }
 function mpLeaderboard() {
-  const rows = mpPlayerRows().sort((a, b) => (b.score || 0) - (a.score || 0) || (Number(!!b.finished) - Number(!!a.finished)) || String(a.name).localeCompare(String(b.name), 'ru'));
+  const rush = MP.gameMode === 'rush';
+  const rows = mpPlayerRows().sort((a, b) => {
+    if (rush) {
+      const aa = a.alive !== false ? 1 : 0, ba = b.alive !== false ? 1 : 0;
+      if (aa !== ba) return ba - aa;
+      const ah = a.hearts == null ? 2 : a.hearts, bh = b.hearts == null ? 2 : b.hearts;
+      if (ah !== bh) return bh - ah;
+    }
+    return (b.score || 0) - (a.score || 0) || (Number(!!b.finished) - Number(!!a.finished)) || String(a.name).localeCompare(String(b.name), 'ru');
+  });
+  if (rush) {
+    rows.forEach((r, i) => { r.place = i + 1; });
+    return rows;
+  }
   let lastScore = null, lastPlace = 0;
   rows.forEach((r, i) => {
     if (r.score !== lastScore) { lastPlace = i + 1; lastScore = r.score; }
@@ -5265,12 +5369,19 @@ function mpLeaderboard() {
 function mpPlayerItemHTML(r, opts) {
   opts = opts || {};
   const self = r.id === MP.clientId;
+  const rush = MP.gameMode === 'rush';
+  const hearts = r.hearts == null ? 2 : r.hearts;
+  const alive = r.alive !== false;
   let status = 'В лобби';
-  if (opts.results) status = r.finished ? E.progressInfo(r.score || 0).label : (r.online ? 'Отвечает · ' + (r.answered || 0) + '/7' : 'Не в сети');
-  else if (opts.race) status = r.finished ? 'Финишировал' : (r.online ? 'Отвечает · ' + (r.answered || 0) + '/7' : 'Не в сети');
-  else status = !r.online ? 'Не в сети' : 'В лобби';
+  if (opts.results) {
+    if (rush) status = alive ? ('♥ ' + hearts + ' · ' + E.progressInfo(r.score || 0).label) : 'Выбыл · ' + E.progressInfo(r.score || 0).label;
+    else status = r.finished ? E.progressInfo(r.score || 0).label : (r.online ? 'Отвечает · ' + (r.answered || 0) + '/7' : 'Не в сети');
+  } else if (opts.race) {
+    if (rush) status = '♥ ' + hearts + ' · ' + (alive ? ((r.answered || 0) + '/7') : 'выбыл');
+    else status = r.finished ? 'Финишировал' : (r.online ? 'Отвечает · ' + (r.answered || 0) + '/7' : 'Не в сети');
+  } else status = !r.online ? 'Не в сети' : 'В лобби';
   const tags = (r.isHost ? ' <span class="mp-tag">хост</span>' : '') + (self ? ' <span class="mp-tag mp-tag-self">ты</span>' : '');
-  return '<li class="mp-player' + (self ? ' is-self' : '') + (r.online ? '' : ' is-offline') + (r.finished ? ' is-finished' : '') + '">' +
+  return '<li class="mp-player' + (self ? ' is-self' : '') + (r.online ? '' : ' is-offline') + (r.finished ? ' is-finished' : '') + (rush && !alive ? ' is-eliminated' : '') + '">' +
     (opts.results ? '<span class="mp-place">' + esc(r.place || '·') + '</span>' : '') +
     '<span class="mp-avatar" aria-hidden="true">' + esc(String(r.name || '?').charAt(0).toUpperCase()) + '</span>' +
     '<span class="mp-player-info"><strong>' + esc(r.name || 'Игрок') + tags + '</strong><small>' + esc(status) + '</small></span>' +
@@ -5283,16 +5394,21 @@ function mpLobbyHTML() {
   const canStart = isHost && online >= 2;
   const link = mpBuildInviteLink(MP.room);
   const list = rows.map(r => mpPlayerItemHTML(r, {})).join('');
+  const rush = MP.gameMode === 'rush';
+  const modeSwitch = isHost
+    ? '<div class="mp-mode-switch"><span class="input-label">Режим комнаты</span><div class="mp-mode-btns"><button class="btn btn-sm ' + (rush ? 'btn-ghost' : 'btn-primary') + '" type="button" data-action="mp-mode-classic">Классика</button><button class="btn btn-sm ' + (rush ? 'btn-primary' : 'btn-ghost') + '" type="button" data-action="mp-mode-rush">Spike Rush</button></div><p class="fine">' + (rush ? 'Spike Rush: 2 сердца, ошибка или таймаут отнимают сердце. Редкие ответы дают опыт, полная шкала — дополнительное сердце до 5. Побеждает последний выживший.' : 'Классика: 7 вопросов, побеждает тот, у кого больше очков.') + '</p></div>'
+    : '<p class="mp-mode-note"><span class="chip ' + (rush ? 'chip-task' : 'chip-cat') + '">' + (rush ? 'Spike Rush' : 'Классика') + '</span> Режим выбирает хост в лобби.</p>';
   return '<div class="mp-lobby">' +
     '<div class="mp-room-head"><div><p class="kicker">Комната друзей · ' + esc(mpConnectionLabel()) + '</p><h1 class="mp-room-code" id="mpRoomCode">' + esc(MP.room) + '</h1><p class="lead">Отправь друзьям код или ссылку. Когда все подключатся, хост начнёт забег.</p></div>' +
       '<div class="mp-room-actions"><button class="btn btn-cyan" type="button" data-action="mp-copy-link">' + icon('copy') + ' Скопировать ссылку</button><button class="btn btn-ghost" type="button" data-action="mp-copy-code">' + icon('copy') + ' Скопировать код</button></div></div>' +
     (MP.mode === 'local' ? '<div class="callout callout-info mp-alert">' + icon('info') + '<div><strong>Локальный тест комнаты</strong><p>Друзья на других устройствах подключатся после настройки Supabase. Сейчас открой вторую вкладку или окно браузера с этим адресом и войди по коду <b>' + esc(MP.room) + '</b>.</p></div></div>' : '') +
     '<div class="mp-lobby-grid"><div class="panel mp-panel"><h2>Игроки <span class="chip">' + online + ' / ' + MP_MAX_PLAYERS + '</span></h2><ul class="mp-players" id="mpRoster">' + list + '</ul>' +
+      modeSwitch +
       (isHost
         ? '<button class="btn btn-primary btn-lg btn-block mp-start-btn" type="button" data-action="mp-start"' + (canStart ? '' : ' disabled') + '>' + icon('bolt') + ' Начать забег</button>' + (canStart ? '' : '<p class="fine">Нужен хотя бы ещё один игрок. Поделись ссылкой или кодом комнаты.</p>')
         : '<p class="mp-wait">Ждём, пока хост начнёт забег. Вопросы и таймер запустятся у всех почти одновременно.</p>') +
       '<button class="btn btn-ghost btn-sm mp-leave-btn" type="button" data-action="mp-leave">Выйти из комнаты</button></div>' +
-    '<div class="side-card"><h2>Правила комнаты</h2><ul class="prose-list"><li>Раунд ' + (MP.round || 1) + ': 7 вопросов, одинаковых у всех.</li><li>20 секунд на вопрос; ответ можно исправить до таймаута.</li><li>Побеждает тот, у кого больше очков.</li><li>После финиша — общая таблица и реванш.</li></ul><p class="fine mp-invite-link">' + esc(link) + '</p></div></div>' +
+    '<div class="side-card"><h2>Правила комнаты</h2><ul class="prose-list"><li>Раунд ' + (MP.round || 1) + ': 7 вопросов, одинаковых у всех.</li><li>20 секунд на вопрос; ответ можно исправить до таймаута.</li><li>' + (rush ? 'Spike Rush: сердца, опыт и выживание.' : 'Классика: побеждает тот, у кого больше очков.') + '</li><li>После финиша — общая таблица и реванш.</li></ul><p class="fine mp-invite-link">' + esc(link) + '</p></div></div>' +
   '</div>';
 }
 function mpResultsHTML() {
@@ -5302,10 +5418,19 @@ function mpResultsHTML() {
   const info = E.progressInfo(score);
   const finalPhase = MP.phase === 'results';
   const isHost = mpIsHost();
+  const rush = MP.gameMode === 'rush';
+  const winner = rows[0] || null;
+  const selfAlive = self.alive !== false;
+  const title = finalPhase
+    ? (rush ? (winner && winner.alive !== false ? 'Победитель: ' + esc(winner.name) : 'Spike Rush завершён') : 'Забег завершён')
+    : (rush && !selfAlive ? 'Ты выбыл!' : 'Ты финишировал!');
+  const lead = finalPhase
+    ? (rush ? (winner && winner.alive !== false ? 'Последний выживший побеждает. Вот итог комнаты.' : 'Все игроки выбыли. Вот итог комнаты.') : 'Все ответили. Вот общий результат комнаты.')
+    : 'Ждём остальных игроков — таблица обновляется в реальном времени.';
   const list = rows.map(r => mpPlayerItemHTML(r, { results: true })).join('');
   return '<div class="mp-results">' +
-    '<div class="mp-results-head"><p class="kicker">Комната ' + esc(MP.room) + ' · Раунд ' + MP.round + ' · ' + esc(mpConnectionLabel()) + '</p><h1>' + (finalPhase ? 'Забег завершён' : 'Ты финишировал!') + '</h1><p class="lead">' + (finalPhase ? 'Все ответили. Вот общий результат комнаты.' : 'Ждём остальных игроков — таблица обновляется в реальном времени.') + '</p></div>' +
-    '<div class="panel mp-result-self"><div><span class="mini-label">Твой результат</span><strong class="mp-result-score">' + esc(info.label) + '</strong><span class="mp-result-points">' + score + ' / ' + E.MAX_SCORE + ' ' + pointsWord(score) + '</span></div><span class="chip chip-task">' + (finalPhase ? 'Место ' + self.place + ' из ' + rows.length : 'Ждём финиша') + '</span></div>' +
+    '<div class="mp-results-head"><p class="kicker">Комната ' + esc(MP.room) + ' · Раунд ' + MP.round + ' · ' + (rush ? 'Spike Rush' : 'Классика') + ' · ' + esc(mpConnectionLabel()) + '</p><h1>' + title + '</h1><p class="lead">' + lead + '</p></div>' +
+    '<div class="panel mp-result-self"><div><span class="mini-label">Твой результат</span><strong class="mp-result-score">' + esc(info.label) + '</strong><span class="mp-result-points">' + score + ' / ' + E.MAX_SCORE + ' ' + pointsWord(score) + (rush ? ' · ♥ ' + (self.hearts == null ? 0 : self.hearts) : '') + '</span></div><span class="chip chip-task">' + (finalPhase ? 'Место ' + self.place + ' из ' + rows.length : (rush && !selfAlive ? 'Выбыл' : 'Ждём финиша')) + '</span></div>' +
     '<div class="mp-lobby-grid"><div class="panel mp-panel"><h2>Таблица комнаты</h2><ol class="mp-scoreboard" id="mpRoster">' + list + '</ol></div>' +
     '<aside class="side-card"><h2>Что дальше</h2>' +
       (isHost
@@ -5323,14 +5448,15 @@ function mpStartLocalRace(key, ids) {
   mpStopLocalRace();
   const prompts = (ids || []).map(mpPromptById).filter(Boolean);
   if (!prompts.length) { toast('Не удалось загрузить вопросы комнаты.', 'error'); return; }
-  MP.race = { key: key, prompts: prompts, index: 0, score: 0, answers: [], phase: 'countdown', remainingMs: E.QUESTION_MS, deadline: 0, input: '' };
+  MP.race = { key: key, prompts: prompts, index: 0, score: 0, answers: [], phase: 'countdown', remainingMs: E.QUESTION_MS, deadline: 0, input: '', hearts: 2, xp: 0, alive: true, recorded: false };
   MP.view = 'race';
   mpRenderRaceCountdown();
 }
 function mpRenderRaceCountdown() {
   const root = $('#mpRoot'); if (!root || !MP.race) return;
-  root.innerHTML = '<div class="mp-race"><div class="play-top"><div><p class="kicker">Комната ' + esc(MP.room) + ' · Раунд ' + MP.round + ' · ' + esc(mpConnectionLabel()) + '</p><h1 class="play-title">Приготовься!</h1></div><button class="btn btn-ghost btn-sm" type="button" data-action="mp-leave">' + icon('close') + ' Выйти</button></div>' +
-    '<div class="panel mp-panel mp-countdown"><div class="mp-count-number" id="mpCountNumber" aria-live="polite">3</div><h2>Семь вопросов, двадцать секунд на каждый</h2><p class="lead">Вопросы одинаковые у всех в комнате. Побеждает тот, у кого больше очков.</p><div class="mp-roster-inline" id="mpRoster">' + mpRosterInnerHTML() + '</div></div></div>';
+  const rush = MP.gameMode === 'rush';
+  root.innerHTML = '<div class="mp-race"><div class="play-top"><div><p class="kicker">Комната ' + esc(MP.room) + ' · Раунд ' + MP.round + ' · ' + esc(mpConnectionLabel()) + '</p><h1 class="play-title">' + (rush ? 'Spike Rush: приготовься!' : 'Приготовься!') + '</h1></div><button class="btn btn-ghost btn-sm" type="button" data-action="mp-leave">' + icon('close') + ' Выйти</button></div>' +
+    '<div class="panel mp-panel mp-countdown"><div class="mp-count-number" id="mpCountNumber" aria-live="polite">3</div><h2>' + (rush ? 'Два сердца, семь вопросов' : 'Семь вопросов, двадцать секунд на каждый') + '</h2><p class="lead">' + (rush ? 'Ошибка или таймаут отнимают сердце, редкие ответы дают опыт и дополнительное сердце. Побеждает последний выживший.' : 'Вопросы одинаковые у всех в комнате. Побеждает тот, у кого больше очков.') + '</p><div class="mp-roster-inline" id="mpRoster">' + mpRosterInnerHTML() + '</div></div></div>';
   let left = 3;
   const upd = () => { const el = $('#mpCountNumber'); if (el) el.textContent = String(left); };
   upd();
@@ -5360,15 +5486,26 @@ function mpStartQuestion(index) {
   MP.timers.timeout = window.setTimeout(() => { if (MP.race === ref && ref.phase === 'answering') mpHandleTimeout(); }, E.QUESTION_MS + 40);
   mpTickTimer();
 }
+function mpHeartsHTML(hearts) {
+  const n = Math.max(0, Math.min(5, hearts == null ? 2 : hearts));
+  let s = '';
+  for (let i = 0; i < 5; i++) s += '<span class="' + (i < n ? 'mp-heart-on' : 'mp-heart-off') + '">♥</span>';
+  return s;
+}
 function mpRenderQuestion() {
   const root = $('#mpRoot'); const race = MP.race; if (!root || !race) return;
   const p = race.prompts[race.index]; if (!p) return;
   const info = E.progressInfo(race.score);
+  const rush = MP.gameMode === 'rush';
+  const hearts = race.hearts == null ? 2 : race.hearts;
+  const rushHud = rush
+    ? '<div class="mp-rush-hud" id="mpRushHud"><span class="mp-hearts" id="mpHearts" aria-label="Сердца: ' + hearts + ' из 5">' + mpHeartsHTML(hearts) + '</span><div class="mp-xp-wrap"><span>Опыт</span><div class="mp-xp-track"><i id="mpXpFill" style="width:' + Math.min(100, race.xp || 0) + '%"></i></div><strong id="mpXpNum">' + (race.xp || 0) + '/100</strong></div></div>'
+    : '';
   root.innerHTML = '<div class="mp-race"><div class="play-top"><div><p class="kicker">Комната ' + esc(MP.room) + ' · Раунд ' + MP.round + ' · ' + esc(mpConnectionLabel()) + '</p><h1 class="play-title">Вопрос ' + (race.index + 1) + ' из ' + race.prompts.length + '</h1></div><button class="btn btn-ghost btn-sm" type="button" data-action="mp-leave">' + icon('close') + ' Выйти</button></div>' +
     '<div class="mp-race-grid"><div class="game-card mp-game" id="mpGameCard">' +
       '<div class="game-hud"><div class="hud-chips"><span class="chip chip-task">Вопрос ' + (race.index + 1) + ' / ' + race.prompts.length + '</span><span class="chip chip-cat">' + esc(catLabel(p.cat)) + '</span></div>' +
         '<div class="timer-wrap" id="mpTimerWrap"><div class="timer-head"><span class="timer-label">Время</span><span class="timer-num" id="mpTimerNum" role="timer">20</span><span class="timer-unit">сек</span></div><div class="xp-bar" id="mpTimerBar" role="progressbar" aria-label="Осталось времени" aria-valuemin="0" aria-valuemax="20" aria-valuenow="20"><div class="xp-fill" id="mpTimerFill"></div><div class="xp-ticks" aria-hidden="true"></div></div></div></div>' +
-      '<div class="prompt-area"><p class="prompt-label">Вопрос</p><h2 class="prompt-text" id="mpPromptText">' + esc(p.text) + '</h2><p class="prompt-hint">Ответь как можно быстрее: на вопрос 20 секунд, ответ можно исправить до таймаута.</p></div>' +
+      '<div class="prompt-area"><p class="prompt-label">' + (rush ? 'Spike Rush' : 'Вопрос') + '</p><h2 class="prompt-text" id="mpPromptText">' + esc(p.text) + '</h2><p class="prompt-hint">' + (rush ? 'Ошибка или таймаут отнимают сердце. Редкие ответы дают опыт, полная шкала — дополнительное сердце.' : 'Ответь как можно быстрее: на вопрос 20 секунд, ответ можно исправить до таймаута.') + '</p></div>' + rushHud +
       '<form id="mpAnswerForm" class="answer-form" autocomplete="off" novalidate><label class="input-label" for="mpAnswerInput">Твой ответ</label><div class="answer-row"><input class="answer-input" id="mpAnswerInput" name="answer" type="text" inputmode="text" enterkeyhint="send" maxlength="80" placeholder="Например: ' + esc(promptExample(p)) + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="mpAnswerHelp mpFeedback"><button class="btn btn-primary btn-jump" id="mpJumpBtn" type="submit"><span>Прыжок</span>' + icon('bolt') + '</button></div><p class="input-help" id="mpAnswerHelp">Enter — отправить. Опечатки, транслит и синонимы допускаются.</p></form>' +
       '<div class="feedback" id="mpFeedback" role="status" aria-live="polite"></div>' +
       '<div class="progress-panel" id="mpProgressPanel"><div class="progress-head"><div><span class="progress-caption">Твой прогресс</span><strong class="progress-label" id="mpProgressLabel">' + esc(info.label) + '</strong></div><span class="progress-points" id="mpProgressPoints">' + race.score + ' / ' + E.MAX_SCORE + ' ' + pointsWord(race.score) + '</span></div><div class="progress-track" id="mpProgressTrack" role="progressbar" aria-label="Пройдено процентов уровня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + info.percent + '"><div class="progress-fill" id="mpProgressFill" style="width:' + info.percent + '%"></div><div class="progress-cube" id="mpProgressCube" style="left:' + info.percent + '%"><div class="progress-cube-inner">' + cubeSvg('hero') + '</div></div></div></div>' +
@@ -5460,6 +5597,13 @@ function mpAcceptAnswer(hit, raw, viaTimeout) {
   const rec = { promptId: p.id, canonical: hit.canonical, value: hit.value, tier: hit.tier, demon: !!hit.demon, status: 'accepted', raw: String(raw == null ? '' : raw).trim(), viaTimeout: !!viaTimeout };
   race.answers.push(rec);
   race.score = Math.min(E.MAX_SCORE, race.score + rec.value);
+  if (MP.gameMode === 'rush') {
+    race.xp = (race.xp || 0) + rec.value;
+    if (race.xp >= 100) {
+      race.xp -= 100;
+      race.hearts = Math.min(5, (race.hearts == null ? 2 : race.hearts) + 1);
+    }
+  }
   race.phase = 'feedback';
   race.remainingMs = Math.max(0, race.deadline - performance.now());
   const input = $('#mpAnswerInput'); const btn = $('#mpJumpBtn'); const fb = $('#mpFeedback');
@@ -5486,12 +5630,20 @@ function mpHandleTimeout() {
   race.answers.push(rec);
   race.phase = 'feedback';
   race.remainingMs = 0;
+  const rush = MP.gameMode === 'rush';
+  if (rush) race.hearts = Math.max(0, (race.hearts == null ? 2 : race.hearts) - 1);
   const btn = $('#mpJumpBtn'); if (input) input.disabled = true; if (btn) btn.disabled = true;
   const fb = $('#mpFeedback');
-  if (fb) { fb.className = 'feedback is-error'; fb.textContent = hit.status === 'empty' ? 'Время вышло. Пустой ответ — 0 очков.' : 'Время вышло. Ответ не засчитан — 0 очков.'; }
+  if (fb) {
+    fb.className = 'feedback is-error';
+    fb.textContent = rush
+      ? (race.hearts > 0 ? 'Время вышло. Ответ не засчитан, сердце потеряно — 0 очков.' : 'Время вышло. Сердца закончились — ты выбыл.')
+      : (hit.status === 'empty' ? 'Время вышло. Пустой ответ — 0 очков.' : 'Время вышло. Ответ не засчитан — 0 очков.');
+  }
   mpUpdateProgressDom();
   mpSendProgress();
   try { sfx.fail(); } catch (e) {}
+  if (rush && race.hearts <= 0) { race.alive = false; mpOnLocalFinish(true); return; }
   MP.timers.advance = window.setTimeout(mpAdvanceQuestion, MP_FEEDBACK_MS);
 }
 function mpAdvanceQuestion() {
@@ -5503,11 +5655,11 @@ function mpSendProgress() {
   const race = MP.race; if (!race) return;
   if (mpIsHost()) {
     const p = MP.players[MP.clientId];
-    if (p) { p.score = race.score; p.answered = race.answers.length; p.lastSeen = Date.now(); p.online = true; }
+    if (p) { p.score = race.score; p.answered = race.answers.length; p.hearts = race.hearts; p.xp = race.xp || 0; p.alive = race.alive !== false; p.lastSeen = Date.now(); p.online = true; }
     mpBroadcastState();
     if (MP.view === 'race') mpRefreshRoster();
   } else {
-    mpSend('progress', { score: race.score, answered: race.answers.length });
+    mpSend('progress', { score: race.score, answered: race.answers.length, hearts: race.hearts, xp: race.xp || 0, alive: race.alive !== false });
   }
 }
 function mpUpdateProgressDom() {
@@ -5520,6 +5672,13 @@ function mpUpdateProgressDom() {
   if (cube) cube.style.left = info.percent + '%';
   if (track) track.setAttribute('aria-valuenow', String(info.percent));
   if (panel) panel.classList.toggle('has-overflow', info.overflow > 0);
+  if (MP.gameMode === 'rush') {
+    const hearts = race.hearts == null ? 2 : race.hearts;
+    const heartsEl = $('#mpHearts');
+    if (heartsEl) { heartsEl.innerHTML = mpHeartsHTML(hearts); heartsEl.setAttribute('aria-label', 'Сердца: ' + hearts + ' из 5'); }
+    const xpFill = $('#mpXpFill'); if (xpFill) xpFill.style.width = Math.min(100, race.xp || 0) + '%';
+    const xpNum = $('#mpXpNum'); if (xpNum) xpNum.textContent = (race.xp || 0) + '/100';
+  }
 }
 function mpRosterInnerHTML() {
   const rows = mpLeaderboard();
@@ -5533,20 +5692,29 @@ function mpRefreshRoster() {
   MP.lastRosterHTML = html;
   holder.innerHTML = html;
 }
-function mpOnLocalFinish() {
+function mpOnLocalFinish(eliminated) {
   const race = MP.race; if (!race) return;
   race.phase = 'done';
+  const lost = !!eliminated || race.alive === false;
+  race.alive = !lost;
   MP.view = 'results';
+  if (!race.recorded) {
+    race.recorded = true;
+    const rows = mpLeaderboard();
+    const selfRow = rows.find(r => r.id === MP.clientId) || { place: null };
+    if (typeof recordRoomResult === 'function') recordRoomResult({ room: MP.room, round: MP.round, gameMode: MP.gameMode, score: race.score, place: selfRow.place, players: rows.length, alive: race.alive, hearts: race.hearts || 0 });
+    if (typeof awardStars === 'function') { awardStars(Math.max(1, Math.floor(race.score / 10))); saveState(); }
+  }
   if (mpIsHost()) {
     const p = MP.players[MP.clientId];
-    if (p) { p.score = race.score; p.answered = E.TOTAL_QUESTIONS; p.finished = true; p.online = true; p.lastSeen = Date.now(); }
+    if (p) { p.score = race.score; p.answered = E.TOTAL_QUESTIONS; p.finished = true; p.online = true; p.hearts = race.hearts; p.xp = race.xp || 0; p.alive = race.alive; p.lastSeen = Date.now(); }
     mpCheckAllFinished();
     mpBroadcastState();
-    try { sfx.finish(race.score >= 100); } catch (e) {}
+    try { sfx.finish(race.score >= 100 && !lost); } catch (e) {}
     mpRefresh();
   } else {
-    mpSend('finish', { score: race.score });
-    try { sfx.finish(race.score >= 100); } catch (e) {}
+    mpSend('finish', { score: race.score, hearts: race.hearts, xp: race.xp || 0, alive: race.alive });
+    try { sfx.finish(race.score >= 100 && !lost); } catch (e) {}
     mpRefresh();
   }
 }
@@ -5574,6 +5742,439 @@ function mountMultiplayerPage() {
 }
 
 
+/* ===== app-50-music.js ===== */
+/* SpikeDaily — оригинальная фоновая музыка на WebAudio (без внешних файлов). */
+(function () {
+  'use strict';
+
+  const BPM = 132;
+  const STEP = 60 / BPM / 4; // 16-я доля
+  const STEPS = 64; // 4 такта
+  const BASS_ROOTS = [45, 41, 48, 43]; // A2, F2, C3, G2
+  const BASS_PATTERN = [0, 0, 12, 0, 7, 12, 7, 12];
+  const LEAD = [
+    [69, 72, 76, 72, 74, 72, 69, 67],
+    [65, 69, 72, 69, 72, 74, 72, 69],
+    [72, 76, 79, 76, 74, 72, 69, 72],
+    [67, 71, 74, 71, 74, 76, 74, 71]
+  ];
+  const PAD = [[57, 60, 64], [53, 57, 60], [60, 64, 67], [55, 59, 62]];
+
+  let ctx = null, master = null, noiseBuf = null;
+  let timer = 0, nextTime = 0, stepIdx = 0, playing = false;
+  let listenersBound = false;
+
+  function midi(note) { return 440 * Math.pow(2, (note - 69) / 12); }
+
+  function ensureCtx() {
+    if (ctx) return ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try {
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.0001;
+      master.connect(ctx.destination);
+      const len = Math.floor(ctx.sampleRate * 0.6);
+      noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    } catch (e) {
+      ctx = null; master = null; noiseBuf = null;
+      return null;
+    }
+    return ctx;
+  }
+
+  function gainEnv(c, t, peak, attack, decay) {
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + Math.max(0.004, attack));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + attack + decay);
+    return g;
+  }
+
+  function kick(c, t) {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(44, t + 0.13);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.32, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + 0.27);
+  }
+
+  function snare(c, t) {
+    if (noiseBuf) {
+      const src = c.createBufferSource(); src.buffer = noiseBuf;
+      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1100;
+      const g = gainEnv(c, t, 0.075, 0.004, 0.13);
+      src.connect(hp); hp.connect(g); g.connect(master);
+      src.start(t); src.stop(t + 0.17);
+    }
+    const o = c.createOscillator(), og = gainEnv(c, t, 0.032, 0.004, 0.09);
+    o.type = 'triangle'; o.frequency.setValueAtTime(185, t);
+    o.connect(og); og.connect(master);
+    o.start(t); o.stop(t + 0.12);
+  }
+
+  function hat(c, t, open) {
+    if (!noiseBuf) return;
+    const src = c.createBufferSource(); src.buffer = noiseBuf;
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6500;
+    const dur = open ? 0.09 : 0.035;
+    const g = gainEnv(c, t, open ? 0.022 : 0.016, 0.002, dur);
+    src.connect(hp); hp.connect(g); g.connect(master);
+    src.start(t); src.stop(t + dur + 0.04);
+  }
+
+  function bass(c, note, t) {
+    const o = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(midi(note - 12), t);
+    lp.type = 'lowpass'; lp.frequency.setValueAtTime(520, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.06, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + STEP * 1.65);
+    o.connect(lp); lp.connect(g); g.connect(master);
+    o.start(t); o.stop(t + STEP * 1.75);
+  }
+
+  function lead(c, note, t) {
+    const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain(), g2 = c.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(midi(note), t);
+    o2.type = 'square'; o2.frequency.setValueAtTime(midi(note), t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.036, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + STEP * 1.5);
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.exponentialRampToValueAtTime(0.01, t + 0.01);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + STEP * 1.2);
+    o.connect(g); o2.connect(g2); g.connect(master); g2.connect(master);
+    o.start(t); o.stop(t + STEP * 1.6);
+    o2.start(t); o2.stop(t + STEP * 1.3);
+  }
+
+  function pad(c, notes, t, dur) {
+    notes.forEach(note => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(midi(note), t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.015, t + 0.25);
+      g.gain.setValueAtTime(0.015, t + dur * 0.65);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(master);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+
+  function scheduleStep(i, t) {
+    const c = ctx; if (!c) return;
+    const bar = Math.floor(i / 16) % 4;
+    const s = i % 16;
+    if (s === 0 || s === 4 || s === 8 || s === 12) kick(c, t);
+    if (s === 4 || s === 12) snare(c, t);
+    if (s % 2 === 0) hat(c, t, s % 8 === 6);
+    if (s % 2 === 0) {
+      const k = s / 2;
+      bass(c, BASS_ROOTS[bar] + BASS_PATTERN[k], t);
+      lead(c, LEAD[bar][k], t);
+    }
+    if (s === 0) pad(c, PAD[bar], t, STEP * 15.5);
+  }
+
+  function scheduler() {
+    if (!playing || !ctx) return;
+    const now = ctx.currentTime;
+    if (nextTime < now - 0.35) nextTime = now + 0.06;
+    while (nextTime < now + 0.16) {
+      scheduleStep(stepIdx, nextTime);
+      nextTime += STEP;
+      stepIdx = (stepIdx + 1) % STEPS;
+    }
+  }
+
+  function startMusic() {
+    if (typeof state !== 'undefined' && state.music === false) return false;
+    if (playing) return true;
+    if (!ensureCtx()) return false;
+    try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+    try {
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(0.0001, ctx.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.8, ctx.currentTime + 0.45);
+    } catch (e) {}
+    playing = true;
+    stepIdx = 0;
+    nextTime = ctx.currentTime + 0.08;
+    window.clearInterval(timer);
+    timer = window.setInterval(scheduler, 25);
+    scheduler();
+    return true;
+  }
+
+  function stopMusic() {
+    if (!playing && !ctx) return;
+    playing = false;
+    window.clearInterval(timer); timer = 0;
+    if (master && ctx) {
+      try {
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.06);
+      } catch (e) {}
+    }
+  }
+
+  function updateMusicUI() {
+    const on = !(typeof state !== 'undefined' && state.music === false);
+    const hb = $('#headerMusicBtn');
+    if (hb) {
+      hb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      hb.setAttribute('aria-label', on ? 'Выключить музыку' : 'Включить музыку');
+      const use = hb.querySelector('use');
+      if (use) use.setAttribute('href', on ? '#i-music-on' : '#i-music-off');
+    }
+    $$('[data-music-toggle]').forEach(btn => {
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Выключить музыку' : 'Включить музыку');
+      const t = btn.querySelector('.toggle-text'); if (t) t.textContent = on ? 'Включено' : 'Выключено';
+    });
+  }
+
+  function toggleMusic() {
+    state.music = !(state.music !== false);
+    saveState();
+    updateMusicUI();
+    if (state.music) {
+      const ok = startMusic();
+      toast(ok ? 'Музыка включена' : 'Браузер не поддерживает WebAudio');
+    } else {
+      stopMusic();
+      toast('Музыка выключена');
+    }
+  }
+
+  function initMusicOnBoot() {
+    updateMusicUI();
+    if (listenersBound) return;
+    listenersBound = true;
+    const kick = () => {
+      if (typeof state !== 'undefined' && state.music !== false && !playing) startMusic();
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, kick, { passive: true }));
+    document.addEventListener('visibilitychange', () => {
+      if (!ctx) return;
+      if (document.hidden) {
+        if (playing) { try { ctx.suspend(); } catch (e) {} }
+      } else if (playing) {
+        try { ctx.resume(); } catch (e) {}
+        nextTime = ctx.currentTime + 0.15;
+      }
+    });
+  }
+
+  window.SDMusic = {
+    start: startMusic,
+    stop: stopMusic,
+    toggle: toggleMusic,
+    updateUI: updateMusicUI,
+    state() { return { enabled: !(typeof state !== 'undefined' && state.music === false), playing: playing, context: ctx ? ctx.state : 'none', step: stepIdx }; }
+  };
+  window.initMusicOnBoot = initMusicOnBoot;
+  window.updateMusicUI = updateMusicUI;
+  window.toggleMusic = toggleMusic;
+})();
+
+
+/* ===== app-60-extras.js ===== */
+/* SpikeDaily — магазин косметических скинов и локальный рейтинг с дивизионами. */
+
+const SD_DIVISIONS = [
+  { key: 'cube', name: 'Cube', min: 0, max: 49 },
+  { key: 'ship', name: 'Ship', min: 50, max: 69 },
+  { key: 'ball', name: 'Ball', min: 70, max: 94 },
+  { key: 'ufo', name: 'UFO', min: 95, max: 124 },
+  { key: 'wave', name: 'Wave', min: 125, max: 179 },
+  { key: 'spider', name: 'Spider', min: 180, max: 210 }
+];
+
+function awardStars(n) {
+  const add = Math.max(0, Math.floor(Number(n) || 0));
+  state.stars = Math.max(0, Math.floor(Number(state.stars) || 0)) + add;
+  return add;
+}
+function recordRoomResult(entry) {
+  if (!entry) return;
+  const rec = {
+    date: new Date().toISOString(),
+    room: String(entry.room || ''),
+    round: Number(entry.round) || 1,
+    gameMode: entry.gameMode === 'rush' ? 'rush' : 'classic',
+    score: Math.max(0, Math.min(E.MAX_SCORE, Math.round(Number(entry.score) || 0))),
+    place: entry.place == null ? null : Number(entry.place),
+    players: Math.max(0, Number(entry.players) || 0),
+    alive: entry.alive !== false,
+    hearts: Math.max(0, Number(entry.hearts) || 0)
+  };
+  state.mpHistory = (Array.isArray(state.mpHistory) ? state.mpHistory : []).concat([rec]).slice(-40);
+}
+
+/* ---------- Магазин ---------- */
+function shopSkinCardHTML(skin) {
+  const owned = (state.ownedSkins || []).indexOf(skin.id) !== -1;
+  const active = activeCubeId() === skin.id;
+  const stars = Math.max(0, Math.floor(Number(state.stars) || 0));
+  const canBuy = stars >= skin.price;
+  let action = '';
+  if (active) action = '<span class="badge badge-live">Надет</span>';
+  else if (owned) action = '<button class="btn btn-cyan btn-sm" type="button" data-action="skin-equip" data-skin="' + skin.id + '">Надеть</button>';
+  else action = '<button class="btn ' + (canBuy ? 'btn-primary' : 'btn-ghost') + ' btn-sm" type="button" data-action="shop-buy" data-skin="' + skin.id + '">' + (canBuy ? 'Купить · ' + skin.price + ' ★' : 'Не хватает ' + (skin.price - stars) + ' ★') + '</button>';
+  return '<article class="shop-card' + (owned ? ' is-owned' : '') + (active ? ' is-active' : '') + '">' +
+    '<div class="shop-cube">' + cubeSvg(skin.id, 'shop-cube-svg') + '</div>' +
+    '<h3>' + esc(skin.name) + '</h3>' +
+    '<p class="shop-price">' + (owned ? 'Куплен' : skin.price + ' ★') + '</p>' +
+    '<div class="shop-card-action">' + action + '</div></article>';
+}
+function streakSkinCardHTML(skin) {
+  const unlocked = skinIsUnlocked(skin.id);
+  const active = activeCubeId() === skin.id;
+  let action = '';
+  if (active) action = '<span class="badge badge-live">Надет</span>';
+  else if (unlocked) action = '<button class="btn btn-cyan btn-sm" type="button" data-action="skin-equip" data-skin="' + skin.id + '">Надеть</button>';
+  else action = '<span class="mp-tag">Серия ' + skin.days + ' дн.</span>';
+  return '<article class="shop-card' + (unlocked ? ' is-owned' : ' is-locked') + (active ? ' is-active' : '') + '">' +
+    '<div class="shop-cube">' + cubeSvg(skin.id, 'shop-cube-svg') + '</div>' +
+    '<h3>' + esc(skin.name) + '</h3>' +
+    '<p class="shop-price">' + (unlocked ? 'Открыт' : 'Нужна серия ' + skin.days + ' ' + daysWord(skin.days)) + '</p>' +
+    '<div class="shop-card-action">' + action + '</div></article>';
+}
+function shopPageHTML() {
+  const stars = Math.max(0, Math.floor(Number(state.stars) || 0));
+  const activeId = activeCubeId();
+  const activeName = activeId === 'hero' ? 'Lime Cube' : ((SHOP_SKINS.find(s => s.id === activeId) || E.SKINS.find(s => s.id === activeId) || { name: activeId }).name);
+  const heroAction = activeId === 'hero' ? '<span class="badge badge-live">Надет</span>' : '<button class="btn btn-ghost btn-sm" type="button" data-action="skin-equip" data-skin="hero">Стандартный кубик</button>';
+  return '<section class="page"><div class="wrap">' +
+    pageHeroHTML('Магазин', 'Магазин скинов', 'Звёзды начисляются за завершённые забеги: 1 звезда за каждые 10 очков, минимум 1. Покупай косметические кубики и выбирай активный — он появится в игре и на карточке результата.') +
+    '<div class="panel mp-result-self shop-balance"><div><span class="mini-label">Баланс</span><strong class="mp-result-score">' + stars + ' ★</strong><span class="mp-result-points">Активный скин: ' + esc(activeName) + '</span></div><div class="shop-active-wrap">' + cubeSvg('hero', 'shop-cube shop-cube-lg') + '<div>' + heroAction + '</div></div></div>' +
+    '<h2 class="sub-head">Скины за звёзды</h2><div class="shop-grid">' + SHOP_SKINS.map(shopSkinCardHTML).join('') + '</div>' +
+    '<h2 class="sub-head">Скины за серию дней</h2><div class="shop-grid">' + E.SKINS.map(streakSkinCardHTML).join('') + '</div>' +
+    '<p class="fine">Звёзды и покупки хранятся в этом браузере. Косметика не влияет на очки, редкость ответов и серию. Рекламы и реальных платежей в игре нет.</p>' +
+  '</div></section>';
+}
+function buyShopSkin(id) {
+  const skin = SHOP_SKINS.find(s => s.id === id);
+  if (!skin) return false;
+  state.ownedSkins = Array.isArray(state.ownedSkins) ? state.ownedSkins : [];
+  if (state.ownedSkins.indexOf(id) !== -1) { toast('Этот скин уже куплен'); return false; }
+  const stars = Math.max(0, Math.floor(Number(state.stars) || 0));
+  if (stars < skin.price) {
+    toast('Не хватает ' + (skin.price - stars) + ' звёзд. Сыграй ещё забег, чтобы заработать.');
+    return false;
+  }
+  state.stars = stars - skin.price;
+  state.ownedSkins.push(id);
+  state.activeSkin = id;
+  saveState();
+  toast('Куплен скин «' + skin.name + '» и надет');
+  try { sfx.click(); } catch (e) {}
+  if (currentRoute && currentRoute.name === 'shop') renderRoute({ keepScroll: true });
+  return true;
+}
+function equipSkin(id) {
+  if (!skinIsUnlocked(id)) { toast('Скин ещё не открыт'); return false; }
+  state.activeSkin = id;
+  saveState();
+  const skin = SHOP_SKINS.find(s => s.id === id) || E.SKINS.find(s => s.id === id);
+  toast('Надет скин «' + (id === 'hero' ? 'Lime Cube' : (skin ? skin.name : id)) + '»');
+  try { sfx.click(); } catch (e) {}
+  if (currentRoute && currentRoute.name === 'shop') renderRoute({ keepScroll: true });
+  return true;
+}
+
+/* ---------- Рейтинг и дивизионы ---------- */
+function ratingRuns() {
+  const out = [];
+  Object.keys(state.days || {}).forEach(k => {
+    const rec = state.days[k];
+    if (!rec || rec.bestScore == null) return;
+    const day = Number(k);
+    out.push({
+      score: rec.bestScore, kind: 'daily', mode: 'День ' + day,
+      date: rec.bestAt || rec.updatedAt || rec.lastAt || rec.first || '',
+      dateLabel: E.formatDateRu(day)
+    });
+  });
+  Object.keys(state.endless || {}).forEach(k => {
+    const rec = state.endless[k];
+    if (!rec || rec.bestScore == null) return;
+    out.push({
+      score: rec.bestScore, kind: 'endless', mode: 'Бесконечный №' + k,
+      date: rec.bestAt || rec.updatedAt || rec.lastAt || rec.first || '',
+      dateLabel: 'Забег №' + k
+    });
+  });
+  (Array.isArray(state.mpHistory) ? state.mpHistory : []).forEach(h => {
+    if (!h) return;
+    out.push({
+      score: Number(h.score) || 0, kind: 'room',
+      mode: 'Комната ' + (h.room || '') + ' · раунд ' + (h.round || 1),
+      date: h.date || '',
+      dateLabel: (h.gameMode === 'rush' ? 'Spike Rush' : 'Классика') + (h.place ? ' · место ' + h.place : '') + (h.hearts ? ' · ♥ ' + h.hearts : '')
+    });
+  });
+  return out.sort((a, b) => (b.score || 0) - (a.score || 0) || String(b.date).localeCompare(String(a.date)));
+}
+function divisionForScore(score) {
+  const s = Math.max(0, Math.min(E.MAX_SCORE, Math.round(Number(score) || 0)));
+  let found = SD_DIVISIONS[0];
+  for (let i = 0; i < SD_DIVISIONS.length; i++) if (s >= SD_DIVISIONS[i].min) found = SD_DIVISIONS[i];
+  return found;
+}
+function utcWeekStartMs(nowMs) {
+  const d = new Date(nowMs || Date.now());
+  const diff = (d.getUTCDay() + 6) % 7;
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - diff);
+}
+function ratingPageHTML() {
+  const runs = ratingRuns();
+  const bestScore = runs.length ? Math.max.apply(null, runs.map(r => r.score || 0)) : 0;
+  const division = divisionForScore(bestScore);
+  const idx = SD_DIVISIONS.findIndex(d => d.key === division.key);
+  const next = idx >= 0 && idx + 1 < SD_DIVISIONS.length ? SD_DIVISIONS[idx + 1] : null;
+  const weekStart = utcWeekStartMs(Date.now());
+  const weeklyBest = runs.reduce((best, r) => {
+    const t = Date.parse(r.date || '');
+    return (Number.isFinite(t) && t >= weekStart && (r.score || 0) > best) ? (r.score || 0) : best;
+  }, 0);
+  const topRows = runs.slice(0, 12).map(r => '<tr><td><b>' + esc(r.mode) + '</b></td><td>' + r.score + ' (' + esc(E.progressInfo(r.score).label) + ')</td><td>' + esc(r.dateLabel || '—') + '</td></tr>').join('');
+  const divRows = SD_DIVISIONS.map(d => '<li class="division-row' + (d.key === division.key ? ' is-current' : '') + '"><span class="division-name">' + esc(d.name) + '</span><span class="division-range">' + d.min + '–' + d.max + '</span>' + (d.key === division.key ? '<span class="badge badge-live">Ты здесь</span>' : '') + '</li>').join('');
+  const rooms = (Array.isArray(state.mpHistory) ? state.mpHistory : []).slice(-5).reverse();
+  const roomsHTML = rooms.length
+    ? '<ul class="prose-list">' + rooms.map(h => '<li><b>' + esc((h.room || 'Комната') + ' · р.' + (h.round || 1)) + '</b> — ' + (h.score || 0) + ' очк.' + (h.place ? ', место ' + h.place : '') + (h.gameMode === 'rush' ? ', Spike Rush' : '') + '</li>').join('') + '</ul>'
+    : '<p>Сыграй с друзьями по коду комнаты — результаты появятся здесь.</p>';
+  const nextText = next ? ('До дивизиона ' + esc(next.name) + ' не хватает ' + Math.max(1, next.min - bestScore) + ' очк. по лучшему забегу.') : 'Максимальный дивизион Spider уже открыт — поздравляем!';
+  return '<section class="page"><div class="wrap">' +
+    pageHeroHTML('Рейтинг', 'Рейтинг и дивизионы', 'Личные рекорды на этом устройстве, шесть дивизионов по лучшему забегу и история комнат друзей.') +
+    '<div class="collection-stats">' +
+      '<div class="stat-panel"><span>Лучший забег</span><strong>' + esc(E.progressInfo(bestScore).label) + '</strong><p>' + bestScore + ' из ' + E.MAX_SCORE + ' очков</p></div>' +
+      '<div class="stat-panel"><span>Дивизион</span><strong>' + esc(division.name) + '</strong><p>' + nextText + '</p></div>' +
+      '<div class="stat-panel"><span>Звёзды и эта неделя</span><strong>' + Math.max(0, Math.floor(Number(state.stars) || 0)) + ' ★</strong><p>Лучший результат недели: ' + (weeklyBest ? esc(E.progressInfo(weeklyBest).label) : '—') + '</p></div>' +
+    '</div>' +
+    '<div class="prose-layout"><div class="prose-panel"><h2>Лучшие забеги</h2>' +
+      (runs.length
+        ? '<div class="table-scroll"><table class="data-table"><caption>Личные рекорды на этом устройстве</caption><thead><tr><th>Забег</th><th>Результат</th><th>Детали</th></tr></thead><tbody>' + topRows + '</tbody></table></div>'
+        : '<p>Пока нет завершённых забегов. Начни с забега дня или комнаты друзей — лучший результат определит дивизион.</p>') +
+    '</div><aside class="scoring-aside"><div class="side-card"><h2>Дивизионы</h2><ul class="division-list">' + divRows + '</ul><p class="fine">Шкала дивизионов по мотивам сложностей Geometry Dash: Cube → Ship → Ball → UFO → Wave → Spider.</p></div>' +
+    '<div class="side-card"><h2>Последние комнаты</h2>' + roomsHTML + '<a class="btn btn-ghost btn-sm btn-block" href="#/multiplayer">' + icon('user') + ' Комната друзей</a></div></aside></div>' +
+    '<div class="panel cta-panel"><div><h2>Хочешь выше в дивизионе?</h2><p>Лучший результат забега поднимает дивизион, а звёзды за забеги можно потратить в магазине скинов.</p></div><a class="btn btn-primary btn-lg" href="#/play">' + icon('bolt') + ' Играть</a></div>' +
+  '</div></section>';
+}
+function leaderboardPageHTML() { return ratingPageHTML(); }
+
+
 /* ===== app-30-boot.js ===== */
 /* SpikeDaily — маршрутизация, глобальные события, запуск. */
 
@@ -5584,15 +6185,16 @@ const ROUTE_META = {
   archive: { title: 'Архив дней — SpikeDaily', desc: 'Все прошедшие дни SpikeDaily: переигрывай архивные забеги и спаси вчерашний день, чтобы сохранить серию.' },
   unlimited: { title: 'Бесконечные забеги — SpikeDaily', desc: 'Нумерованная серия бесконечных забегов SpikeDaily: новый набор из семи вопросов каждый день, ссылка ?run=N.' },
   collection: { title: 'Коллекция — SpikeDaily', desc: 'Коллекция принятых ответов SpikeDaily с датой первого открытия и иконки кубика за серию дней.' },
-  modes: { title: 'Режимы — SpikeDaily', desc: 'Забег дня, комната друзей, бесконечные забеги, архив и коллекция SpikeDaily; Spike Rush и лиги — в полной версии.' },
+  modes: { title: 'Режимы — SpikeDaily', desc: 'Забег дня, комната друзей, Spike Rush, рейтинг, магазин скинов, бесконечные забеги, архив и коллекция SpikeDaily.' },
   multiplayer: { title: 'Комната друзей — SpikeDaily', desc: 'Сыграй с друзьями в SpikeDaily по коду комнаты: одинаковые 7 вопросов, 20 секунд на ответ, общий счёт и реванш.' },
   howToPlay: { title: 'Как играть — SpikeDaily', desc: 'Как играть в SpikeDaily: правила забега, таймер 20 секунд, очки 5–30, шкала 0–100% и серия дней.' },
   howScoring: { title: 'Как считаются очки — SpikeDaily', desc: 'Ценность ответа 5–30, тиры Easy — Demon дня, формула процента и примеры «100% + N очков».' },
   faq: { title: 'FAQ — SpikeDaily', desc: 'Частые вопросы о SpikeDaily: задания дня, таймер, редкость ответов, серия, архив и офлайн-версия.' },
   about: { title: 'О сайте — SpikeDaily', desc: 'SpikeDaily — неофициальный фанатский ежедневный забег по Geometry Dash. О проекте, оригинальных ассетах и планах.' },
   privacy: { title: 'Приватность — SpikeDaily', desc: 'Политика конфиденциальности SpikeDaily: локальное хранение прогресса, отсутствие аналитики и рекламы.' },
-  settings: { title: 'Настройки — SpikeDaily', desc: 'Настройки SpikeDaily: звук, напоминания и сброс локального прогресса.' },
-  leaderboard: { title: 'Рейтинг — SpikeDaily', desc: 'Рейтинг, лиги и Spike Rush запланированы в полной серверной версии SpikeDaily.' },
+  settings: { title: 'Настройки — SpikeDaily', desc: 'Настройки SpikeDaily: музыка, звук, напоминания и сброс локального прогресса.' },
+  leaderboard: { title: 'Рейтинг и дивизионы — SpikeDaily', desc: 'Личный рейтинг SpikeDaily: лучшие забеги, шесть дивизионов и история комнат друзей.' },
+  shop: { title: 'Магазин скинов — SpikeDaily', desc: 'Магазин косметических скинов SpikeDaily за звёзды, которые начисляются за завершённые забеги.' },
   notFound: { title: 'Страница не найдена — SpikeDaily', desc: 'Такой страницы нет. Вернись к забегу дня SpikeDaily.' }
 };
 
@@ -5616,7 +6218,7 @@ function parseRoute() {
   if (seg.length === 1) {
     const map = {
       result: 'result', archive: 'archive', unlimited: 'unlimited', collection: 'collection', modes: 'modes',
-      multiplayer: 'multiplayer',
+      multiplayer: 'multiplayer', shop: 'shop',
       settings: 'settings', faq: 'faq', about: 'about', privacy: 'privacy',
       'how-to-play': 'howToPlay', 'how-scoring-works': 'howScoring', leaderboard: 'leaderboard'
     };
@@ -5677,6 +6279,7 @@ function renderRoute(opts) {
       case 'collection': html = collectionPageHTML(); break;
       case 'modes': html = modesPageHTML(); break;
       case 'multiplayer': html = multiplayerPageHTML(); break;
+      case 'shop': html = shopPageHTML(); break;
       case 'howToPlay': html = howToPlayPageHTML(); break;
       case 'howScoring': html = howScoringPageHTML(); break;
       case 'faq': html = faqPageHTML(); break;
@@ -5694,6 +6297,7 @@ function renderRoute(opts) {
   if (opts.keepScroll) { try { window.scrollTo(0, scrollY); } catch (e) {} }
   else { try { window.scrollTo(0, 0); } catch (e) {} }
   updateSoundUI();
+  if (typeof updateMusicUI === 'function') updateMusicUI();
   updateReminderUI();
 }
 function onHashChange() {
@@ -5773,6 +6377,7 @@ function onDocumentActionClick(e) {
     case 'close-menu': closeDrawer(); break;
     case 'close-modal': closeModal(); break;
     case 'toggle-sound': toggleSound(); break;
+    case 'toggle-music': toggleMusic(); break;
     case 'toggle-reminder': handleReminderToggle(); break;
     case 'dismiss-cookie': dismissCookie(); break;
     case 'open-info': openInfoModal(el.getAttribute('data-info')); break;
@@ -5802,6 +6407,10 @@ function onDocumentActionClick(e) {
     case 'mp-rematch': mpActionRematch(); break;
     case 'mp-back-lobby': mpActionBackLobby(); break;
     case 'mp-force-results': mpActionForceResults(); break;
+    case 'mp-mode-classic': mpActionSetMode('classic'); break;
+    case 'mp-mode-rush': mpActionSetMode('rush'); break;
+    case 'shop-buy': buyShopSkin(el.getAttribute('data-skin')); break;
+    case 'skin-equip': equipSkin(el.getAttribute('data-skin')); break;
     default: break;
   }
 }
@@ -5853,6 +6462,7 @@ function initDebugApi() {
       };
     },
     getCatalog() { return { prompts: D.PROMPTS.length, answers: TOTAL_ANSWERS, uniqueAnswers: TOTAL_CATALOG }; },
+    getMusic() { return window.SDMusic ? window.SDMusic.state() : null; },
     debug: {
       lastShare: null, lastShareError: null,
       setRemaining(ms) {
@@ -5894,6 +6504,7 @@ function bootSpikeDaily() {
   initFaqJsonLd();
   applyQueryParams();
   initCookieBanner();
+  if (typeof initMusicOnBoot === 'function') initMusicOnBoot();
   window.addEventListener('hashchange', onHashChange);
   document.addEventListener('click', onDocumentClickCapture, true);
   document.addEventListener('click', onDocumentActionClick);
