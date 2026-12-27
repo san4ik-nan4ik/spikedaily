@@ -1262,6 +1262,83 @@ a:hover{color:var(--yellow)}
 @media (prefers-reduced-motion:reduce){
   .mp-xp-track i{transition:none}
 }
+
+/* SpikeDaily — аккаунты: вход, профиль, облачная синхронизация и глобальный рейтинг. */
+
+.account-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;min-width:46px;padding:0 12px}
+.account-btn .ic{flex:none}
+.account-btn-label{font-family:var(--font-display);font-weight:400;font-size:12px;letter-spacing:.03em;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-btn.is-signed-in{border-color:rgba(105,240,174,.65);color:var(--lime)}
+
+.drawer-account{padding:8px 0 6px}
+.drawer-account-link{display:flex;align-items:center;gap:10px;min-height:54px;padding:9px 10px;border:2px solid var(--line-strong);background:linear-gradient(180deg,rgba(47,108,255,.35),rgba(24,69,207,.35));color:var(--text);text-decoration:none;box-shadow:3px 3px 0 var(--shadow)}
+.drawer-account-link .ic{width:18px;height:18px;color:var(--cyan);flex:none}
+.drawer-account-link span{display:flex;flex-direction:column;min-width:0;flex:1}
+.drawer-account-link strong{font-family:var(--font-display);font-weight:400;font-size:14px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer-account-link small{font-size:11px;line-height:1.3;color:var(--muted)}
+
+.auth-form{display:grid;gap:8px}
+.auth-form .input-label{margin-bottom:0}
+.auth-input{width:100%}
+.auth-form .btn{margin-top:4px}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.auth-status{display:none;margin-top:10px;padding:9px 11px;border:2px solid var(--line);background:rgba(8,8,26,.55);font-size:13px;line-height:1.5;color:var(--soft);overflow-wrap:anywhere}
+.auth-status:not(:empty){display:block}
+.auth-status.is-ok{border-color:rgba(105,240,174,.55);color:var(--lime)}
+.auth-status.is-error{border-color:rgba(255,112,112,.65);color:#FFB3B3}
+.auth-status.is-info{border-color:rgba(0,229,255,.45);color:var(--cyan)}
+
+.profile-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:start;margin-bottom:22px}
+.profile-card{min-width:0}
+.profile-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;min-width:0}
+.profile-cube{width:76px;height:76px;flex:none}
+.profile-head h2{margin:0 0 2px;font-size:clamp(22px,3vw,30px);overflow-wrap:anywhere}
+.profile-email{margin:0;color:var(--cyan);font-size:13px;overflow-wrap:anywhere}
+.profile-status{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.profile-form{margin:6px 0 12px}
+.profile-form-row{display:flex;gap:8px;align-items:stretch}
+.profile-form-row .text-input{flex:1;min-width:0}
+.profile-form-row .btn{flex:none}
+.profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}
+.profile-side{display:grid;gap:14px;min-width:0}
+.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
+.profile-stats .stat-panel strong{font-size:clamp(21px,2.4vw,28px)}
+.settings-account-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.settings-account-actions .btn{flex:1 1 140px}
+
+.global-board{margin-bottom:18px}
+.global-board .card-head{margin-bottom:10px}
+.global-board h3{font-family:var(--font-display);font-weight:400;font-size:16px;letter-spacing:.03em;margin:0 0 8px;color:var(--yellow)}
+.board-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.board-list{min-width:0}
+.board-rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.board-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto 48px;align-items:center;gap:8px;padding:7px 9px;border:2px solid var(--line);background:rgba(8,8,26,.45);font-size:13px}
+.board-row.is-self{border-color:rgba(105,240,174,.65);background:rgba(105,240,174,.08)}
+.board-place{font-family:var(--font-display);font-size:14px;color:var(--yellow);text-align:center}
+.board-name{font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-div{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.board-score{font-family:var(--font-display);font-size:16px;color:var(--cyan);text-align:right}
+.board-empty{margin:0;padding:12px;border:1px dashed var(--line);font-size:13px;line-height:1.5;color:var(--muted)}
+.link-btn{background:none;border:0;padding:0;min-height:0;color:var(--cyan);text-decoration:underline;cursor:pointer;font:inherit}
+
+@media (max-width:820px){
+  .profile-grid,.board-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .account-btn{width:44px;padding:0}
+  .account-btn-label{display:none}
+}
+@media (max-width:640px){
+  #headerMusicBtn,#headerSoundBtn{display:none}
+}
+@media (max-width:560px){
+  .profile-form-row{flex-direction:column}
+  .profile-form-row .btn{width:100%}
+  .profile-stats{grid-template-columns:minmax(0,1fr)}
+  .board-row{grid-template-columns:26px minmax(0,1fr) 44px}
+  .board-div{display:none}
+}
 </style>
 </head>
 <body>
@@ -1314,6 +1391,10 @@ a:hover{color:var(--yellow)}
         <a href="#/collection" data-nav="collection">Коллекция</a>
       </nav>
       <div class="header-actions">
+        <button class="icon-btn account-btn" id="headerAccountBtn" type="button" data-action="account-open" aria-label="Войти в аккаунт">
+          <svg class="ic" aria-hidden="true" focusable="false"><use id="headerAccountIcon" href="#i-user"></use></svg>
+          <span class="account-btn-label" id="headerAccountLabel">Войти</span>
+        </button>
         <button class="icon-btn" id="headerMusicBtn" type="button" data-action="toggle-music" aria-label="Выключить музыку" aria-pressed="true">
           <svg class="ic" aria-hidden="true" focusable="false"><use id="headerMusicIcon" href="#i-music-on"></use></svg>
         </button>
@@ -1340,7 +1421,7 @@ a:hover{color:var(--yellow)}
             <span class="brand-name">SPIKE<span>DAILY</span></span>
           </a>
           <p>Ежедневный забег по миру Geometry Dash: семь вопросов, редкие ответы и один кубик, который едет от 0% до 100%.</p>
-          <p class="footer-note">Офлайн-MVP · один HTML-файл · без аккаунта</p>
+          <p class="footer-note">Один HTML-файл · аккаунт по желанию · прогресс в облаке</p>
         </div>
         <nav class="footer-col" aria-label="Игра">
           <h2>Игра</h2>
@@ -1358,6 +1439,7 @@ a:hover{color:var(--yellow)}
           <a href="#/how-scoring-works">Как считаются очки</a>
           <a href="#/faq">FAQ</a>
           <a href="#/settings">Настройки</a>
+          <a href="#/profile">Профиль и аккаунт</a>
           <a href="#/leaderboard">Рейтинг и лиги</a>
         </nav>
         <nav class="footer-col" aria-label="О проекте">
@@ -1412,8 +1494,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   'use strict';
 
   var MS_DAY = 86400000;
-  // Дата запуска: 1 ноября 2026, 00:00 UTC. «Сегодня» всегда считается от UTC.
-  var LAUNCH_UTC = Date.UTC(2026, 10, 1);
+  // Новый сезон: 27 декабря 2026, 00:00 UTC — сегодня День 1. «Сегодня» всегда считается от UTC.
+  var LAUNCH_UTC = Date.UTC(2026, 11, 27);
+  var SEASON_ID = '2026-12-27';
   var QUESTION_MS = 20000;
   var TOTAL_QUESTIONS = 7;
   var MAX_SCORE = 210;
@@ -1920,7 +2003,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
 
   return {
-    MS_DAY: MS_DAY, LAUNCH_UTC: LAUNCH_UTC, QUESTION_MS: QUESTION_MS, TOTAL_QUESTIONS: TOTAL_QUESTIONS, MAX_SCORE: MAX_SCORE,
+    MS_DAY: MS_DAY, LAUNCH_UTC: LAUNCH_UTC, SEASON_ID: SEASON_ID, QUESTION_MS: QUESTION_MS, TOTAL_QUESTIONS: TOTAL_QUESTIONS, MAX_SCORE: MAX_SCORE,
     TIERS: TIERS, STREAK_MILESTONES: STREAK_MILESTONES, SKINS: SKINS,
     rawDayNumber: rawDayNumber, todayNumber: todayNumber, dateForDay: dateForDay,
     dateKeyFromMs: dateKeyFromMs, dateKeyForDay: dateKeyForDay,
@@ -2520,7 +2603,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     },
     {
       q: 'Нужна ли регистрация, чтобы играть?',
-      a: 'Нет. Забег, серия дней, коллекция, архив, комната друзей, рейтинг и магазин работают без аккаунта: прогресс хранится в этом браузере. Аккаунт понадобится позже — для синхронизации между устройствами и глобального рейтинга.'
+      a: 'Нет. Забег, серия дней, коллекция, архив, комната друзей, рейтинг и магазин работают без аккаунта: прогресс хранится в этом браузере. Аккаунт необязателен: по одноразовой ссылке из письма можно синхронизировать прогресс между устройствами и попасть в глобальный рейтинг. Google-вход появится после настройки OAuth-ключей.'
+    },
+    {
+      q: 'Почему сегодня День 1?',
+      a: 'С 27 декабря 2026 начат новый сезон, и нумерация дней началась заново с Дня 1. Старые дневные результаты, архив, бесконечные забеги и серия сброшены; коллекция, звёзды и купленные скины сохранены. Каждый следующий день в 00:00 UTC номер увеличивается на единицу.'
     },
     {
       q: 'Как выбираются семь заданий дня?',
@@ -2878,6 +2965,16 @@ const SHOP_SKINS = [
 const CUBE_PALETTES = { hero: ['#7DFF4F', '#2FA61B', '#0B3515', '#FFFFFF'] };
 E.SKINS.forEach(s => { CUBE_PALETTES[s.id] = s.palette; });
 SHOP_SKINS.forEach(s => { CUBE_PALETTES[s.id] = s.palette; });
+function shopOwnedCost(owned) {
+  const list = Array.isArray(owned) ? owned : [];
+  return SHOP_SKINS.reduce((sum, s) => list.indexOf(s.id) !== -1 ? sum + (Number(s.price) || 0) : sum, 0);
+}
+function earnedTotalFor(s) {
+  const safe = s && typeof s === 'object' ? s : {};
+  const stored = Math.max(0, Math.floor(Number(safe.starsEarnedTotal) || 0));
+  const derived = Math.max(0, Math.floor(Number(safe.stars) || 0)) + shopOwnedCost(safe.ownedSkins);
+  return Math.max(stored, derived);
+}
 function bestStreakNow() {
   const sk = E.computeStreakState(state.days || {}, E.todayNumber());
   return Math.max(state.streakBest || 0, sk.best || 0);
@@ -2946,9 +3043,10 @@ let modalOnClose = null;
 
 function makeDefaultState() {
   return {
-    v: 1, playerId: 'sd_' + randHex(8), created: new Date().toISOString(),
+    v: 1, season: (E.SEASON_ID || '2026-12-27'), playerId: 'sd_' + randHex(8), created: new Date().toISOString(),
     sound: true, music: true, reminder: false, cookieOk: false,
-    stars: 0, ownedSkins: [], activeSkin: 'hero', mpHistory: [],
+    stars: 0, starsEarnedTotal: 0, ownedSkins: [], activeSkin: 'hero', mpHistory: [],
+    ownerAccountId: null,
     days: {}, endless: {}, collection: {}, rejects: {}, proposals: [],
     streakBest: 0, lastResult: null, fromCookie: false
   };
@@ -2965,17 +3063,39 @@ function readCookie(name) {
 }
 function normalizeState(parsed) {
   const base = makeDefaultState();
-  const s = Object.assign(base, parsed && typeof parsed === 'object' ? parsed : {});
+  const input = parsed && typeof parsed === 'object' ? parsed : {};
+  const storedSeason = typeof input.season === 'string' ? input.season : null;
+  const s = Object.assign(base, input);
   s.days = s.days && typeof s.days === 'object' ? s.days : {};
   s.endless = s.endless && typeof s.endless === 'object' ? s.endless : {};
   s.collection = s.collection && typeof s.collection === 'object' ? s.collection : {};
   s.rejects = s.rejects && typeof s.rejects === 'object' ? s.rejects : {};
   s.proposals = Array.isArray(s.proposals) ? s.proposals.slice(-30) : [];
+  const currentSeason = E.SEASON_ID || '2026-12-27';
+  if (storedSeason !== currentSeason) {
+    s.days = {};
+    s.endless = {};
+    s.rejects = {};
+    s.streakBest = 0;
+    s.lastResult = null;
+    s.season = currentSeason;
+  }
+  const todayNow = E.todayNumber();
+  Object.keys(s.days).forEach(k => {
+    const d = Number(k);
+    if (!Number.isInteger(d) || d < 1 || d > todayNow) delete s.days[k];
+  });
+  Object.keys(s.endless).forEach(k => {
+    const n = Number(k);
+    if (!Number.isInteger(n) || n < 1 || n > todayNow) delete s.endless[k];
+  });
   s.sound = s.sound !== false;
   s.music = s.music !== false;
   s.stars = Math.max(0, Math.floor(Number(s.stars) || 0));
   s.ownedSkins = Array.isArray(s.ownedSkins) ? s.ownedSkins.filter(x => typeof x === 'string') : [];
+  s.starsEarnedTotal = earnedTotalFor(s);
   s.activeSkin = typeof s.activeSkin === 'string' && s.activeSkin ? s.activeSkin : 'hero';
+  s.ownerAccountId = typeof s.ownerAccountId === 'string' && s.ownerAccountId ? s.ownerAccountId : null;
   s.mpHistory = Array.isArray(s.mpHistory) ? s.mpHistory.slice(-40) : [];
   s.reminder = !!s.reminder;
   s.cookieOk = !!s.cookieOk;
@@ -3003,11 +3123,17 @@ function loadState() {
       s.reminder = !!b.r;
       s.cookieOk = !!b.c;
       s.streakBest = Number(b.b) || 0;
-      (Array.isArray(b.d) ? b.d : []).forEach(pair => {
-        if (!Array.isArray(pair)) return;
-        const d = Number(pair[0]);
-        if (d >= 1) s.days[d] = { bestScore: pair[1] == null ? null : Number(pair[1]), bestAnswers: [], attempts: 0, lastScore: null, rescued: false, dailyCounted: true, restored: true, first: '' };
-      });
+      const cookieSeason = E.SEASON_ID || '2026-12-27';
+      if (b.season === cookieSeason) {
+        (Array.isArray(b.d) ? b.d : []).forEach(pair => {
+          if (!Array.isArray(pair)) return;
+          const d = Number(pair[0]);
+          if (d >= 1) s.days[d] = { bestScore: pair[1] == null ? null : Number(pair[1]), bestAnswers: [], attempts: 0, lastScore: null, rescued: false, dailyCounted: true, restored: true, first: '' };
+        });
+      } else {
+        s.streakBest = 0;
+      }
+      s.season = cookieSeason;
       return s;
     } catch (e) {}
   }
@@ -3018,7 +3144,7 @@ function writeCookieBackup() {
     const counted = Object.keys(state.days).filter(d => state.days[d] && state.days[d].dailyCounted).map(Number).sort((a, b) => a - b).slice(-150);
     const sk = E.computeStreakState(state.days, E.todayNumber());
     const payload = {
-      v: 1, s: state.sound ? 1 : 0, m: state.music !== false ? 1 : 0, r: state.reminder ? 1 : 0, c: state.cookieOk ? 1 : 0,
+      v: 1, season: (E.SEASON_ID || '2026-12-27'), s: state.sound ? 1 : 0, m: state.music !== false ? 1 : 0, r: state.reminder ? 1 : 0, c: state.cookieOk ? 1 : 0,
       b: Math.max(state.streakBest || 0, sk.best), d: counted.map(d => [d, state.days[d].bestScore == null ? null : state.days[d].bestScore]),
       pid: state.playerId
     };
@@ -3030,6 +3156,7 @@ function saveState() {
   try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); storageOk = true; }
   catch (e) { storageOk = false; }
   writeCookieBackup();
+  if (typeof accountOnStateSaved === 'function') { try { accountOnStateSaved(); } catch (e) {} }
 }
 let state = loadState();
 if (state.fromCookie) { storageOk = false; }
@@ -3264,6 +3391,9 @@ function openDrawer() {
   if (!root) return;
   lastFocusedBeforeDrawer = document.activeElement;
   const on = !!state.sound;
+  const signedIn = typeof accountIsSignedIn === 'function' && accountIsSignedIn();
+  const accountLabel = signedIn && typeof accountNickname === 'function' ? accountNickname() : 'Войти в аккаунт';
+  const accountSub = signedIn ? 'Профиль и облачный прогресс' : 'Синхронизация и глобальный рейтинг';
   const links = [
     ['#/', 'Главная', ''],     ['#/play', 'Забег дня', 'play'], ['#/multiplayer', 'Комната друзей', 'multiplayer'], ['#/unlimited', 'Бесконечные забеги', 'unlimited'],
     ['#/archive', 'Архив', 'archive'], ['#/collection', 'Коллекция', 'collection'], ['#/leaderboard', 'Рейтинг и лиги', 'leaderboard'],
@@ -3278,6 +3408,7 @@ function openDrawer() {
     '<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Меню SpikeDaily" tabindex="-1">' +
       '<div class="drawer-head"><a class="brand" href="#/">' + logoMark('brand-mark') + '<span class="brand-name">SPIKE<span>DAILY</span></span></a>' +
       '<button class="icon-btn drawer-close" type="button" data-action="close-menu" aria-label="Закрыть меню">' + icon('close') + '</button></div>' +
+      '<div class="drawer-account"><a class="drawer-account-link" href="#/profile">' + icon('user') + '<span><strong>' + esc(accountLabel) + '</strong><small>' + esc(accountSub) + '</small></span>' + icon('arrow-right') + '</a></div>' +
       '<nav class="drawer-nav" aria-label="Разделы сайта"><p class="drawer-caption">Играть</p>' + linkHTML(links) + '<p class="drawer-caption">Справка</p>' + linkHTML(helpLinks) + '</nav>' +
       '<div class="drawer-settings"><p class="drawer-caption">Настройки</p>' +
         '<div class="drawer-row"><span>' + icon('sound-on') + ' Звук</span>' + toggleBtnHTML('sound', on) + '</div>' +
@@ -3286,7 +3417,7 @@ function openDrawer() {
         '<p class="drawer-note">Напоминание работает, пока вкладка открыта. Фоновые пуши — в полной версии.</p>' +
       '</div>' +
       '<div class="drawer-lang"><span class="lang-chip">RU</span><span>Язык интерфейса: русский</span></div>' +
-      '<div class="drawer-foot"><span>SpikeDaily · офлайн-MVP v0.1</span><a href="#/quiz-geometry-dash">Викторина Geometry Dash</a></div>' +
+      '<div class="drawer-foot"><span>SpikeDaily · веб-версия v0.3</span><a href="#/quiz-geometry-dash">Викторина Geometry Dash</a></div>' +
     '</aside>';
   root.hidden = false; drawerOpen = true;
   const mb = $('#menuBtn'); if (mb) mb.setAttribute('aria-expanded', 'true');
@@ -3349,7 +3480,7 @@ function infoModalContent(key) {
     return {
       title: 'Комната друзей',
       html: '<p class="modal-text">Комната друзей и Spike Rush работают через Supabase Realtime: 2–16 игроков подключаются по коду или ссылке.</p>' +
-        '<ul class="prose-list"><li>Классика: 7 одинаковых вопросов, побеждает сумма очков.</li><li>Spike Rush: сердца, опыт и выживание.</li><li>Глобальный рейтинг, аккаунты и фоновые push-уведомления — в следующих версиях.</li></ul>'
+        '<ul class="prose-list"><li>Классика: 7 одинаковых вопросов, побеждает сумма очков.</li><li>Spike Rush: сердца, опыт и выживание.</li><li>Аккаунты и глобальный рейтинг доступны на странице профиля; фоновые push-уведомления — в следующих версиях.</li></ul>'
     };
   }
   return null;
@@ -3836,6 +3967,7 @@ function finishRun() {
   const sk = E.computeStreakState(state.days, today);
   state.streakBest = Math.max(state.streakBest || 0, sk.best);
   const starsEarned = Math.max(1, Math.floor(run.score / 10));
+  state.starsEarnedTotal = earnedTotalFor(state) + starsEarned;
   state.stars = Math.max(0, Math.floor(Number(state.stars) || 0)) + starsEarned;
   let challengeOutcome = null;
   if (run.challenge) {
@@ -4593,17 +4725,17 @@ function faqPageHTML() {
 /* ---------- О сайте ---------- */
 function aboutPageHTML() {
   return '<section class="page"><div class="wrap">' +
-    pageHeroHTML('О сайте', 'SpikeDaily — ежедневный забег по миру Geometry Dash', 'Независимый фанатский проект, в котором каждый день появляется новый набор из семи открытых вопросов.') +
+    pageHeroHTML('О сайте', 'SpikeDaily — ежедневный забег по миру Geometry Dash', 'Независимый фанатский проект, в котором каждый день появляется новый набор из семи открытых вопросов. С 27 декабря 2026 идёт новый сезон — сегодня День 1.') +
     '<div class="about-layout"><div class="prose-panel">' +
       '<h2>Что это такое</h2><p>SpikeDaily — бесплатная браузерная игра-викторина. Вместо теста с четырьмя вариантами ты сам пишешь ответ в поле ввода. Чем реже игроки называют ответ, тем больше очков он приносит, а сумма очков превращается в шкалу прохождения уровня от 0% до 100%.</p>' +
       '<h2>Почему «SpikeDaily»</h2><p>Spike — шип, главное препятствие Geometry Dash, Daily — ежедневный формат. Название, логотип, персонажи, интерфейс, тексты, вопросы и звуки придуманы специально для этого проекта. Сайт опубликован на GitHub Pages: <code>san4ik-nan4ik.github.io/spikedaily/</code> — и при этом продолжает работать как один автономный HTML-файл.</p>' +
-      '<h2>Что уже работает</h2><ul class="prose-list"><li>Забег дня из семи промптов с таймером 20 секунд, очками и тирами.</li><li>Шкала 0–100% с бонусом «100% + N очков» сверх ста.</li><li>Результаты, разбор ответов, шаринг картинкой 1080×1080 и вызов другу ссылкой.</li><li>Серия дней, спасение вчерашнего дня, коллекция, архив и бесконечные забеги <code>?run=N</code>.</li><li>Комната друзей по коду на 2–16 игроков и режим Spike Rush с сердцами и опытом через Supabase Realtime.</li><li>Рейтинг с шестью дивизионами по личным рекордам и магазин косметических скинов за звёзды.</li><li>Яркая аркадная графика в духе Geometry Dash, оригинальная фоновая музыка и звуки WebAudio, адаптив под телефон, планшет и компьютер.</li></ul>' +
-      '<h2>Честно о границах</h2><p>Одиночные режимы, рейтинг и магазин работают локально в одном HTML-файле: прогресс хранится в браузере, а сравнение с игроками считается демонстрационной моделью. Комната друзей и Spike Rush используют Supabase Realtime. Глобальный рейтинг между устройствами, аккаунты, PWA и фоновые push-уведомления — в следующих версиях.</p>' +
+      '<h2>Что уже работает</h2><ul class="prose-list"><li>Забег дня из семи промптов с таймером 20 секунд, очками и тирами. С 27 декабря 2026 — новый сезон, сегодня День 1.</li><li>Шкала 0–100% с бонусом «100% + N очков» сверх ста.</li><li>Результаты, разбор ответов, шаринг картинкой 1080×1080 и вызов другу ссылкой.</li><li>Серия дней, спасение вчерашнего дня, коллекция, архив и бесконечные забеги <code>?run=N</code>.</li><li>Комната друзей по коду на 2–16 игроков и режим Spike Rush с сердцами и опытом через Supabase Realtime.</li><li>Рейтинг с шестью дивизионами, магазин косметических скинов за звёзды и необязательный аккаунт по email-ссылке с облачной синхронизацией и глобальным рейтингом.</li><li>Яркая аркадная графика в духе Geometry Dash, оригинальная фоновая музыка и звуки WebAudio, адаптив под телефон, планшет и компьютер.</li></ul>' +
+      '<h2>Честно о границах</h2><p>Одиночные режимы, рейтинг и магазин работают локально в одном HTML-файле: без входа прогресс хранится в браузере. Аккаунт и глобальный рейтинг используют Supabase Auth и Postgres, а комната друзей и Spike Rush — Supabase Realtime. Ответы и очки считаются в браузере, поэтому глобальный рейтинг дружеский, без античита. Google-вход появится после настройки OAuth-ключей; PWA и фоновые push-уведомления — в следующих версиях.</p>' +
       '<h2>Оригинальные ассеты</h2><p>Вся графика нарисована средствами HTML, CSS и SVG; звуки синтезируются через WebAudio. Встроенные шрифты Russo One и Play распространяются по лицензии SIL Open Font License. Названия уровней, имена создателей и композиторов используются только как текстовые факты в вопросах викторины.</p>' +
       '<div class="disclaimer-box"><h2>Дисклеймер</h2><p>Неофициальный фанатский проект. Не является продуктом Geometry Dash и не одобрен RobTop Games. Все названия уровней и имена авторов принадлежат их правообладателям.</p></div>' +
     '</div>' +
-    '<aside class="about-aside"><div class="side-card"><h2>Коротко о проекте</h2><dl class="fact-list"><div><dt>Формат</dt><dd>Ежедневная браузерная викторина</dd></div><div><dt>Вопросов в забеге</dt><dd>7</dd></div><div><dt>Время на ответ</dt><dd>20 секунд</dd></div><div><dt>Очков за забег</dt><dd>0–210</dd></div><div><dt>Промптов в пуле</dt><dd>' + D.PROMPTS.length + '</dd></div><div><dt>Принятых ответов</dt><dd>' + TOTAL_ANSWERS + '</dd></div><div><dt>Версия</dt><dd>веб-версия 0.2</dd></div></dl></div>' +
-      '<div class="side-card"><h2>Что дальше</h2><ol class="roadmap"><li><b>Сейчас.</b> Забег дня, архив, коллекция, комната друзей, Spike Rush, рейтинг и магазин скинов.</li><li><b>Дальше.</b> Глобальный рейтинг и аккаунты, живые значения редкости, PWA и фоновые уведомления.</li><li><b>Потом.</b> RU/EN, аналитика по согласию и расширенная косметика.</li></ol></div></aside></div>' +
+    '<aside class="about-aside"><div class="side-card"><h2>Коротко о проекте</h2><dl class="fact-list"><div><dt>Формат</dt><dd>Ежедневная браузерная викторина</dd></div><div><dt>Вопросов в забеге</dt><dd>7</dd></div><div><dt>Время на ответ</dt><dd>20 секунд</dd></div><div><dt>Очков за забег</dt><dd>0–210</dd></div><div><dt>Промптов в пуле</dt><dd>' + D.PROMPTS.length + '</dd></div><div><dt>Принятых ответов</dt><dd>' + TOTAL_ANSWERS + '</dd></div><div><dt>Версия</dt><dd>веб-версия 0.3</dd></div></dl></div>' +
+      '<div class="side-card"><h2>Что дальше</h2><ol class="roadmap"><li><b>Сейчас.</b> Новый сезон с Дня 1, забег дня, архив, коллекция, комната друзей, Spike Rush, рейтинг и магазин скинов, аккаунты с облачной синхронизацией и глобальным рейтингом.</li><li><b>Дальше.</b> Google-вход после настройки OAuth, живые значения редкости, PWA и фоновые уведомления.</li><li><b>Потом.</b> RU/EN, аналитика по согласию и расширенная косметика.</li></ol></div></aside></div>' +
     '<div class="panel cta-panel"><div><h2>Сыграть прямо сейчас</h2><p>Один забег занимает меньше двух минут.</p></div><a class="btn btn-primary btn-lg" href="#/play">' + icon('bolt') + ' Начать забег дня</a></div>' +
   '</div></section>';
 }
@@ -4611,18 +4743,18 @@ function aboutPageHTML() {
 /* ---------- Приватность ---------- */
 function privacyPageHTML() {
   return '<section class="page"><div class="wrap">' +
-    pageHeroHTML('Приватность', 'Политика конфиденциальности', 'Коротко: SpikeDaily не собирает персональные данные, не использует аналитику и рекламу. Всё, что нужно для игры, хранится в твоём браузере.') +
+    pageHeroHTML('Приватность', 'Политика конфиденциальности', 'Коротко: SpikeDaily не использует аналитику и рекламу. Без входа всё хранится в браузере; если войти в аккаунт, email, ник и облачный прогресс обрабатываются через Supabase — внешний облачный сервис.') +
     '<div class="prose-panel privacy-prose">' +
-      '<h2>1. Какие данные хранятся на устройстве</h2><p>Игра сохраняет локально только игровой прогресс: анонимный идентификатор игрока, серию дней и результаты забегов, коллекцию принятых ответов, отклонённые ответы для блока «Чаще всего не засчитали сегодня», настройки звука, музыки и напоминаний, звёзды, купленные скины, историю комнат друзей, согласие на cookie-уведомление и тексты предложенных промптов. Для этого используются <code>localStorage</code> (ключ <code>spikedaily_v1</code>) и резервная функциональная cookie <code>sd_bak</code>.</p>' +
-      '<h2>2. Чего мы не собираем</h2><ul class="prose-list"><li>Имени, адреса электронной почты, телефона и других контактных данных.</li><li>Аккаунтов и паролей — в этой версии их просто нет.</li><li>Аналитики, рекламных идентификаторов и трекеров.</li><li>Содержимого других сайтов и твоих файлов.</li></ul>' +
-      '<h2>3. Передача данных</h2><p>Одиночные режимы, рейтинг и магазин работают без сервера: HTML, CSS, JavaScript, графика, музыка и шрифты находятся в одном файле, а встроенные шрифты исключают запросы к внешним шрифтовым сервисам. Если ты открываешь комнату друзей или Spike Rush, имя, код комнаты, прогресс, очки и сердца передаются другим участникам комнаты через публичный Realtime-канал Supabase; без запуска комнаты эти данные не отправляются.</p>' +
-      '<h2>4. Cookie-баннер</h2><p>Баннер сообщает о необходимой функциональной cookie <code>sd_bak</code>, которая страхует серию и результаты, если localStorage недоступен. Аналитических и рекламных cookie в MVP нет. Отказ от функциональной cookie возможен через очистку данных сайта в браузере, но тогда прогресс может не сохраниться.</p>' +
-      '<h2>5. Уведомления</h2><p>Напоминание о новом дне включается только по твоему нажатию и только после разрешения браузера. В офлайн-MVP уведомление сработает, пока открыта вкладка; фоновые push-уведомления появятся в полной версии вместе с сервером.</p>' +
-      '<h2>6. Удаление данных</h2><p>Открой <a href="#/settings">Настройки → Сбросить прогресс</a> или очисти данные сайта в браузере. После сброса остаются только настройки звука и музыки и согласие на cookie-уведомление; новая серия, коллекция, звёзды, скины и история комнат начинаются с нуля.</p>' +
-      '<h2>7. Дети</h2><p>Контент рассчитан на широкую аудиторию, включая детей от 6 лет. Персональные данные не собираются, чата и публикации пользовательского контента в этой версии нет: в комнате друзей показывается только введённый ник и игровой прогресс. Если появится чат, для него будет модерация.</p>' +
-      '<h2>8. Глобальный рейтинг и аккаунты</h2><p>Сейчас рейтинг и магазин хранятся только на устройстве, а комната друзей использует публичный Realtime-канал Supabase без аккаунтов. Если появятся аккаунты и глобальный рейтинг, для них будет отдельная политика: удаление аккаунта без следа, при этом обезличенные ответы могут сохраняться в агрегированной статистике. Аналитика и реклама — только по согласию.</p>' +
-      '<h2>9. Изменения</h2><p>При изменении правил хранения данных обновим эту страницу и дату ниже. Файл игры не собирает данные скрытно: его исходный код можно открыть в любом текстовом редакторе.</p>' +
-      '<p class="fine">Редакция веб-версии 0.2.</p>' +
+      '<h2>1. Какие данные хранятся на устройстве</h2><p>Игра сохраняет локально игровой прогресс: анонимный идентификатор, сезон и результаты забегов, коллекцию, отклонённые ответы, настройки звука, музыки и напоминаний, звёзды, купленные скины, историю комнат, согласие на cookie и тексты предложенных промптов. Если ты вошёл в аккаунт, в <code>localStorage</code> также хранится токен сессии Supabase (ключ <code>spikedaily_auth_v1</code>). Для локального прогресса используются <code>localStorage</code> (ключ <code>spikedaily_v1</code>) и резервная cookie <code>sd_bak</code>.</p>' +
+      '<h2>2. Какие данные собираются в аккаунте</h2><ul class="prose-list"><li>Email — только если ты сам решил войти или создать аккаунт по одноразовой ссылке.</li><li>Публичный ник, облачный прогресс, звёзды, скины, результаты по дням и лучший счёт — для синхронизации и глобального рейтинга.</li><li>Пароля нет: вход выполняется по одноразовой ссылке из письма.</li><li>Телефон, платёжные данные, аналитика, рекламные идентификаторы и трекеры не собираются.</li></ul>' +
+      '<h2>3. Передача данных</h2><p>Одиночные режимы, локальный рейтинг и магазин работают без сервера: HTML, CSS, JavaScript, графика, музыка и шрифты находятся в одном файле. При входе в аккаунт email, ник и облачный прогресс передаются в Supabase (Auth и Postgres) — облачный сервис за пределами РФ; публично показываются только ник и результат в глобальном рейтинге, email не публикуется. Если ты открываешь комнату друзей или Spike Rush, имя, код комнаты, прогресс, очки и сердца передаются участникам комнаты через публичный Realtime-канал Supabase. Без входа и без комнаты эти данные не отправляются.</p>' +
+      '<h2>4. Cookie-баннер</h2><p>Баннер сообщает о необходимой функциональной cookie <code>sd_bak</code>, которая страхует серию и результаты, если localStorage недоступен. Аналитических и рекламных cookie нет. Отказ от функциональной cookie возможен через очистку данных сайта в браузере, но тогда прогресс может не сохраниться.</p>' +
+      '<h2>5. Уведомления</h2><p>Напоминание о новом дне включается только по твоему нажатию и после разрешения браузера. Уведомление сработает, пока открыта вкладка; фоновые push-уведомления появятся в следующих версиях.</p>' +
+      '<h2>6. Удаление данных</h2><p>Локальный прогресс удаляется в <a href="#/settings">Настройках → Сбросить прогресс</a> или через очистку данных сайта. Облачный аккаунт и его данные удаляются в <a href="#/profile">Профиле → Удалить аккаунт</a>; после этого войти в него снова нельзя. Локальный прогресс при удалении аккаунта остаётся в браузере, пока ты не сбросишь его отдельно.</p>' +
+      '<h2>7. Дети</h2><p>Игра рассчитана на широкую аудиторию, включая детей от 6 лет. Аккаунт необязателен: детям лучше играть без входа, чтобы не указывать email. Чата и публикации пользовательского контента нет — в комнате друзей показывается только введённый ник и игровой прогресс.</p>' +
+      '<h2>8. Глобальный рейтинг и аккаунты</h2><p>Аккаунты и глобальный рейтинг работают через Supabase. В рейтинге видны ник и лучший результат; email и настройки устройства другим игрокам не показываются. Ответы и очки считаются в браузере, поэтому рейтинг дружеский. Аналитика и реклама не используются.</p>' +
+      '<h2>9. Изменения</h2><p>При изменении правил хранения данных обновим эту страницу. С 27 декабря 2026 начат новый сезон с Дня 1: старые дневные результаты сброшены, коллекция, звёзды и косметика сохранены.</p>' +
+      '<p class="fine">Редакция веб-версии 0.3 · 27 декабря 2026 года.</p>' +
     '</div>' +
   '</div></section>';
 }
@@ -4638,8 +4770,10 @@ function settingsPageHTML() {
   const playedDays = Object.keys(state.days).length;
   const validCollect = collectedKeysValid().length;
   return '<section class="page"><div class="wrap">' +
-    pageHeroHTML('Настройки', 'Музыка, звук и напоминания', 'Всё хранится локально. Здесь можно включить или выключить фоновую музыку, звуки и напоминания, а также сбросить прогресс.') +
-    '<div class="settings-layout"><div class="side-card settings-card"><h2>Интерфейс и звук</h2>' +
+    pageHeroHTML('Настройки', 'Музыка, звук и напоминания', 'Настройки хранятся локально, а прогресс можно синхронизировать с аккаунтом. Здесь можно включить музыку, звуки и напоминания, управлять аккаунтом или сбросить прогресс.') +
+    '<div class="settings-layout">' +
+    (typeof accountSettingsCardHTML === 'function' ? '<div class="side-card settings-card"><h2>Аккаунт</h2>' + accountSettingsCardHTML() + '</div>' : '') +
+    '<div class="side-card settings-card"><h2>Интерфейс и звук</h2>' +
       '<div class="setting-row"><div><strong>Фоновая музыка</strong><p>Оригинальный синтезированный аркадный трек. Запускается после первого действия и запоминается.</p></div>' + toggleBtnHTML('music', state.music !== false) + '</div>' +
       '<div class="setting-row"><div><strong>Звук</strong><p>Короткие синтезированные сигналы прыжка, успеха и провала. Выбор запоминается.</p></div>' + toggleBtnHTML('sound', !!state.sound) + '</div>' +
       '<div class="setting-row"><div><strong>Напоминание о новом дне</strong><p>' + esc(notif) + '</p></div>' + toggleBtnHTML('remind', isReminderOn()) + '</div>' +
@@ -4647,7 +4781,7 @@ function settingsPageHTML() {
     '</div>' +
     '<div class="side-card settings-card"><h2>Данные на устройстве</h2>' +
       '<dl class="fact-list"><div><dt>Анонимный id</dt><dd><code>' + esc(state.playerId) + '</code></dd></div><div><dt>Дней в истории</dt><dd>' + playedDays + '</dd></div><div><dt>Ответов в коллекции</dt><dd>' + validCollect + ' / ' + TOTAL_CATALOG + '</dd></div><div><dt>Локальных идей</dt><dd>' + (state.proposals || []).length + '</dd></div><div><dt>Хранилище</dt><dd>' + esc(persisted) + '</dd></div></dl>' +
-      '<p class="fine">Анонимный id нужен только для различения профилей в будущей серверной версии. Он не связан с твоей личностью.</p>' +
+      '<p class="fine">Анонимный id используется локально и не связан с твоей личностью. После входа прогресс привязывается к аккаунту.</p>' +
       '<button class="btn btn-danger" type="button" data-action="open-reset-confirm">' + icon('refresh') + ' Сбросить прогресс…</button>' +
     '</div></div>' +
   '</div></section>';
@@ -4711,7 +4845,7 @@ const SEO_LANDINGS = {
     sections: [
       { h2: 'Один забег в день', p: 'Набор из семи тем выбирается детерминированно по UTC-дате: он не меняется при перезагрузке и не зависит от часового пояса. На каждый вопрос даётся 20 секунд. Если ответ не подошёл, его можно исправить, пока идёт время; когда время вышло, отправляется то, что написано в поле.' },
       { h2: 'Серия, архив и бесконечные забеги', p: 'Серия растёт за завершённый ежедневный забег. Пропустил вчерашний день? Его можно пройти как архивный до конца текущих UTC-суток и сохранить цепочку. Для разминки есть бесконечные забеги: нумерованная серия, новая каждый день, с прямой ссылкой ?run=N.' },
-      { h2: 'Прогресс и никаких обязательств', p: 'Регистрация не нужна: серия и коллекция хранятся в браузере. Игра работает офлайн одним HTML-файлом, устанавливать ничего не нужно. В полной версии появятся аккаунты, лиги, друзья, рейтинг и мультиплеер Spike Rush.' }
+      { h2: 'Прогресс и никаких обязательств', p: 'Регистрация не нужна: серия и коллекция хранятся в браузере. Игра работает одним HTML-файлом, устанавливать ничего не нужно. С 27 декабря 2026 начат новый сезон — сегодня День 1. При желании прогресс можно синхронизировать с аккаунтом по email-ссылке и попасть в глобальный рейтинг.' }
     ]
   }
 };
@@ -6003,6 +6137,7 @@ const SD_DIVISIONS = [
 
 function awardStars(n) {
   const add = Math.max(0, Math.floor(Number(n) || 0));
+  state.starsEarnedTotal = earnedTotalFor(state) + add;
   state.stars = Math.max(0, Math.floor(Number(state.stars) || 0)) + add;
   return add;
 }
@@ -6061,7 +6196,7 @@ function shopPageHTML() {
     '<div class="panel mp-result-self shop-balance"><div><span class="mini-label">Баланс</span><strong class="mp-result-score">' + stars + ' ★</strong><span class="mp-result-points">Активный скин: ' + esc(activeName) + '</span></div><div class="shop-active-wrap">' + cubeSvg('hero', 'shop-cube shop-cube-lg') + '<div>' + heroAction + '</div></div></div>' +
     '<h2 class="sub-head">Скины за звёзды</h2><div class="shop-grid">' + SHOP_SKINS.map(shopSkinCardHTML).join('') + '</div>' +
     '<h2 class="sub-head">Скины за серию дней</h2><div class="shop-grid">' + E.SKINS.map(streakSkinCardHTML).join('') + '</div>' +
-    '<p class="fine">Звёзды и покупки хранятся в этом браузере. Косметика не влияет на очки, редкость ответов и серию. Рекламы и реальных платежей в игре нет.</p>' +
+    '<p class="fine">Без входа звёзды и покупки хранятся в этом браузере; с аккаунтом они синхронизируются через облако. Косметика не влияет на очки, редкость ответов и серию. Рекламы и реальных платежей в игре нет.</p>' +
   '</div></section>';
 }
 function buyShopSkin(id) {
@@ -6157,12 +6292,13 @@ function ratingPageHTML() {
     : '<p>Сыграй с друзьями по коду комнаты — результаты появятся здесь.</p>';
   const nextText = next ? ('До дивизиона ' + esc(next.name) + ' не хватает ' + Math.max(1, next.min - bestScore) + ' очк. по лучшему забегу.') : 'Максимальный дивизион Spider уже открыт — поздравляем!';
   return '<section class="page"><div class="wrap">' +
-    pageHeroHTML('Рейтинг', 'Рейтинг и дивизионы', 'Личные рекорды на этом устройстве, шесть дивизионов по лучшему забегу и история комнат друзей.') +
+    pageHeroHTML('Рейтинг', 'Рейтинг и дивизионы', 'Личные рекорды и шесть дивизионов по лучшему забегу, глобальный рейтинг игроков с аккаунтами и история комнат друзей.') +
     '<div class="collection-stats">' +
       '<div class="stat-panel"><span>Лучший забег</span><strong>' + esc(E.progressInfo(bestScore).label) + '</strong><p>' + bestScore + ' из ' + E.MAX_SCORE + ' очков</p></div>' +
       '<div class="stat-panel"><span>Дивизион</span><strong>' + esc(division.name) + '</strong><p>' + nextText + '</p></div>' +
       '<div class="stat-panel"><span>Звёзды и эта неделя</span><strong>' + Math.max(0, Math.floor(Number(state.stars) || 0)) + ' ★</strong><p>Лучший результат недели: ' + (weeklyBest ? esc(E.progressInfo(weeklyBest).label) : '—') + '</p></div>' +
     '</div>' +
+    (typeof accountGlobalLeaderboardHTML === 'function' ? accountGlobalLeaderboardHTML() : '') +
     '<div class="prose-layout"><div class="prose-panel"><h2>Лучшие забеги</h2>' +
       (runs.length
         ? '<div class="table-scroll"><table class="data-table"><caption>Личные рекорды на этом устройстве</caption><thead><tr><th>Забег</th><th>Результат</th><th>Детали</th></tr></thead><tbody>' + topRows + '</tbody></table></div>'
@@ -6173,6 +6309,1002 @@ function ratingPageHTML() {
   '</div></section>';
 }
 function leaderboardPageHTML() { return ratingPageHTML(); }
+
+
+/* ===== app-70-accounts.js ===== */
+/* SpikeDaily — аккаунты: вход по email-ссылке, профиль, облачная синхронизация и глобальный рейтинг. */
+
+const ACCOUNT = {
+  client: null,
+  ready: false,
+  unavailable: false,
+  user: null,
+  profile: null,
+  loading: false,
+  loadingUserId: null,
+  loadPromise: null,
+  loadedUserId: null,
+  applying: false,
+  pushing: false,
+  pendingPush: false,
+  syncing: false,
+  saveTimer: 0,
+  lastSyncAt: null,
+  syncError: '',
+  error: '',
+  errorShown: false,
+  providers: null,
+  providersLoaded: false,
+  authBusy: false,
+  sentEmail: '',
+  resendUntil: 0,
+  authTimer: 0,
+  savingNick: false,
+  deleting: false,
+  boardError: ''
+};
+
+function accountIsSignedIn() {
+  return !!(ACCOUNT.user && ACCOUNT.user.id);
+}
+function accountEmail() {
+  return ACCOUNT.user && ACCOUNT.user.email ? ACCOUNT.user.email : '';
+}
+function accountNickname() {
+  if (ACCOUNT.profile && ACCOUNT.profile.nickname) return ACCOUNT.profile.nickname;
+  const email = accountEmail();
+  if (email) return email.split('@')[0].slice(0, 24);
+  return 'Игрок';
+}
+function accountRedirectUrl() {
+  try {
+    if (/^https?:$/.test(location.protocol)) {
+      const path = location.pathname.replace(/index\.html$/i, '');
+      return location.origin + (path.endsWith('/') ? path : path + '/');
+    }
+  } catch (e) {}
+  return SITE_ORIGIN + '/';
+}
+function accountErrorMessage(err) {
+  const msg = (err && (err.message || err.error_description || err.msg || err.error)) || '';
+  const text = String(msg || '');
+  if (/Invalid login credentials/i.test(text)) return 'Неверный email или пароль.';
+  if (/Email not confirmed/i.test(text)) return 'Email ещё не подтверждён — открой ссылку из письма.';
+  if (/rate limit|too many|only request this after|over_email_send_rate_limit/i.test(text)) return 'Слишком много попыток. Подожди немного и повтори.';
+  if (/Failed to fetch|NetworkError|Load failed|fetch failed/i.test(text)) return 'Нет связи с сервером. Проверь интернет и попробуй снова.';
+  if (/provider is not enabled|Unsupported provider/i.test(text)) return 'Этот способ входа пока не настроен. Используй вход по email.';
+  if (/Email link is invalid or has expired|otp_expired/i.test(text)) return 'Ссылка для входа устарела или уже использована. Запроси новое письмо.';
+  if (/duplicate key|profiles_nickname_lower_uidx|23505/i.test(text)) return 'Такой ник уже занят. Попробуй другой.';
+  if (/permission denied|row-level security/i.test(text)) return 'Нет доступа к облачным данным. Войди в аккаунт ещё раз.';
+  return text || 'Не удалось выполнить действие. Попробуй ещё раз.';
+}
+
+function accountClient() {
+  if (ACCOUNT.client) return ACCOUNT.client;
+  const cfg = window.SD_SUPABASE || {};
+  if (!cfg.url || !cfg.anonKey || !window.supabase || typeof window.supabase.createClient !== 'function') return null;
+  try {
+    ACCOUNT.client = window.supabase.createClient(cfg.url, cfg.anonKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false,
+        flowType: 'implicit',
+        storageKey: 'spikedaily_auth_v1'
+      }
+    });
+  } catch (e) { ACCOUNT.client = null; }
+  return ACCOUNT.client;
+}
+function accountDebugInfo() {
+  return {
+    ready: ACCOUNT.ready,
+    unavailable: ACCOUNT.unavailable,
+    signedIn: accountIsSignedIn(),
+    loading: ACCOUNT.loading,
+    syncing: ACCOUNT.syncing,
+    userId: ACCOUNT.user ? ACCOUNT.user.id : null,
+    email: accountEmail() || null,
+    nickname: ACCOUNT.profile ? ACCOUNT.profile.nickname : null,
+    error: ACCOUNT.error || null,
+    syncError: ACCOUNT.syncError || null,
+    lastSyncAt: ACCOUNT.lastSyncAt ? ACCOUNT.lastSyncAt.toISOString() : null,
+    providers: ACCOUNT.providers || null,
+    loadedUserId: ACCOUNT.loadedUserId
+  };
+}
+
+/* ---------- Локальные метрики для облака ---------- */
+function accountBestScore(s) {
+  const st = s || state;
+  let best = 0;
+  Object.keys(st.days || {}).forEach(k => {
+    const v = Number(st.days[k] && st.days[k].bestScore);
+    if (Number.isFinite(v)) best = Math.max(best, v);
+  });
+  Object.keys(st.endless || {}).forEach(k => {
+    const v = Number(st.endless[k] && st.endless[k].bestScore);
+    if (Number.isFinite(v)) best = Math.max(best, v);
+  });
+  (Array.isArray(st.mpHistory) ? st.mpHistory : []).forEach(h => {
+    const v = Number(h && h.score);
+    if (Number.isFinite(v)) best = Math.max(best, v);
+  });
+  return Math.max(0, Math.min(E.MAX_SCORE, Math.round(best)));
+}
+function accountTotalRuns(s) {
+  const st = s || state;
+  let n = 0;
+  Object.keys(st.days || {}).forEach(k => {
+    const r = st.days[k];
+    if (r && r.bestScore != null) n += Math.max(1, Number(r.attempts) || 1);
+  });
+  Object.keys(st.endless || {}).forEach(k => {
+    const r = st.endless[k];
+    if (r && r.bestScore != null) n += Math.max(1, Number(r.attempts) || 1);
+  });
+  return n + (Array.isArray(st.mpHistory) ? st.mpHistory.length : 0);
+}
+function accountCloudSnapshot() {
+  return {
+    v: 1,
+    season: (E.SEASON_ID || '2026-12-27'),
+    days: state.days || {},
+    endless: state.endless || {},
+    collection: state.collection || {},
+    rejects: state.rejects || {},
+    proposals: state.proposals || [],
+    mpHistory: state.mpHistory || [],
+    streakBest: Math.max(0, Number(state.streakBest) || 0),
+    stars: Math.max(0, Math.floor(Number(state.stars) || 0)),
+    starsEarnedTotal: earnedTotalFor(state),
+    ownedSkins: Array.isArray(state.ownedSkins) ? state.ownedSkins.slice() : [],
+    activeSkin: state.activeSkin || 'hero',
+    bestScore: accountBestScore(state),
+    updatedAt: new Date().toISOString()
+  };
+}
+function accountCloudData(row) {
+  const hasRow = !!(row && row.data && typeof row.data === 'object');
+  const d = hasRow ? row.data : (row && typeof row === 'object' ? row : {});
+  const out = Object.assign({}, d);
+  if (hasRow) {
+    if (out.stars == null) out.stars = row.stars;
+    if (out.starsEarnedTotal == null) out.starsEarnedTotal = row.earned_total;
+    if (out.ownedSkins == null) out.ownedSkins = row.owned_skins;
+    if (out.activeSkin == null) out.activeSkin = row.active_skin;
+    if (out.bestScore == null) out.bestScore = row.best_score;
+  }
+  return out;
+}
+function accountUnionList(a, b, limit) {
+  const out = [];
+  const seen = {};
+  (Array.isArray(a) ? a : []).concat(Array.isArray(b) ? b : []).forEach(item => {
+    if (item == null) return;
+    let key;
+    try { key = typeof item === 'string' ? item : JSON.stringify(item); } catch (e) { key = String(item); }
+    if (!key || seen[key]) return;
+    seen[key] = 1;
+    out.push(item);
+  });
+  return limit ? out.slice(-limit) : out;
+}
+function accountMergeCloud(row) {
+  const c = accountCloudData(row);
+  const currentSeason = E.SEASON_ID || '2026-12-27';
+  const sameSeason = c.season === currentSeason;
+  const localDays = state.days || {};
+  const cloudDays = sameSeason && c.days && typeof c.days === 'object' ? c.days : {};
+  const days = {};
+  const dayKeys = {};
+  Object.keys(localDays).forEach(k => { dayKeys[k] = 1; });
+  Object.keys(cloudDays).forEach(k => { dayKeys[k] = 1; });
+  Object.keys(dayKeys).forEach(k => {
+    const a = localDays[k] || null;
+    const b = cloudDays[k] || null;
+    if (!a) { if (b) days[k] = b; return; }
+    if (!b) { days[k] = a; return; }
+    const sa = a.bestScore == null ? -1 : Number(a.bestScore) || 0;
+    const sb = b.bestScore == null ? -1 : Number(b.bestScore) || 0;
+    const best = sb > sa ? b : a;
+    const other = best === a ? b : a;
+    const merged = Object.assign({}, best, {
+      attempts: Math.max(Number(a.attempts) || 0, Number(b.attempts) || 0),
+      dailyCounted: !!(a.dailyCounted || b.dailyCounted),
+      rescued: !!(a.rescued || b.rescued),
+      first: [a.first, b.first].filter(Boolean).sort()[0] || best.first || ''
+    });
+    if ((!merged.bestAnswers || !merged.bestAnswers.length) && other.bestAnswers && other.bestAnswers.length) merged.bestAnswers = other.bestAnswers;
+    days[k] = merged;
+  });
+
+  const localEndless = state.endless || {};
+  const cloudEndless = sameSeason && c.endless && typeof c.endless === 'object' ? c.endless : {};
+  const endless = {};
+  const endlessKeys = {};
+  Object.keys(localEndless).forEach(k => { endlessKeys[k] = 1; });
+  Object.keys(cloudEndless).forEach(k => { endlessKeys[k] = 1; });
+  Object.keys(endlessKeys).forEach(k => {
+    const a = localEndless[k] || null;
+    const b = cloudEndless[k] || null;
+    if (!a) { if (b) endless[k] = b; return; }
+    if (!b) { endless[k] = a; return; }
+    const sa = a.bestScore == null ? -1 : Number(a.bestScore) || 0;
+    const sb = b.bestScore == null ? -1 : Number(b.bestScore) || 0;
+    const best = sb > sa ? b : a;
+    const other = best === a ? b : a;
+    const merged = Object.assign({}, best, { attempts: Math.max(Number(a.attempts) || 0, Number(b.attempts) || 0) });
+    if ((!merged.bestAnswers || !merged.bestAnswers.length) && other.bestAnswers && other.bestAnswers.length) merged.bestAnswers = other.bestAnswers;
+    endless[k] = merged;
+  });
+
+  const collection = Object.assign({}, state.collection || {});
+  const cloudCollection = c.collection && typeof c.collection === 'object' ? c.collection : {};
+  Object.keys(cloudCollection).forEach(k => {
+    const cur = collection[k];
+    const inc = cloudCollection[k];
+    if (!inc || typeof inc !== 'object') return;
+    if (!cur) { collection[k] = inc; return; }
+    const first = [cur.first, inc.first].filter(Boolean).sort()[0] || cur.first || inc.first || '';
+    collection[k] = Object.assign({}, cur, inc, {
+      first: first,
+      value: Math.max(Number(cur.value) || 0, Number(inc.value) || 0),
+      demon: !!(cur.demon || inc.demon)
+    });
+  });
+
+  const rejects = {};
+  const cloudRejects = sameSeason && c.rejects && typeof c.rejects === 'object' ? c.rejects : {};
+  const scopeKeys = {};
+  Object.keys(state.rejects || {}).forEach(k => { scopeKeys[k] = 1; });
+  Object.keys(cloudRejects).forEach(k => { scopeKeys[k] = 1; });
+  Object.keys(scopeKeys).forEach(scope => {
+    const a = (state.rejects || {})[scope] || {};
+    const b = cloudRejects[scope] || {};
+    const rawKeys = {};
+    Object.keys(a).forEach(k => { rawKeys[k] = 1; });
+    Object.keys(b).forEach(k => { rawKeys[k] = 1; });
+    const pairs = Object.keys(rawKeys).map(k => [k, Math.max(Number(a[k]) || 0, Number(b[k]) || 0)])
+      .filter(x => x[1] > 0)
+      .sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], 'ru'))
+      .slice(0, 25);
+    if (pairs.length) {
+      rejects[scope] = {};
+      pairs.forEach(pair => { rejects[scope][pair[0]] = pair[1]; });
+    }
+  });
+
+  const mpMerged = [];
+  const mpSeen = {};
+  (Array.isArray(state.mpHistory) ? state.mpHistory : []).concat(Array.isArray(c.mpHistory) ? c.mpHistory : []).forEach(h => {
+    if (!h || typeof h !== 'object') return;
+    const key = [h.date || '', h.room || '', h.round || '', h.gameMode || '', h.score || '', h.place == null ? '' : h.place].join('|');
+    if (mpSeen[key]) return;
+    mpSeen[key] = 1;
+    mpMerged.push(h);
+  });
+  mpMerged.sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+  const owned = [];
+  (Array.isArray(state.ownedSkins) ? state.ownedSkins : []).concat(Array.isArray(c.ownedSkins) ? c.ownedSkins : []).forEach(id => {
+    if (typeof id === 'string' && id && owned.indexOf(id) === -1) owned.push(id);
+  });
+
+  const earned = Math.max(earnedTotalFor(state), earnedTotalFor({
+    stars: c.stars,
+    starsEarnedTotal: c.starsEarnedTotal,
+    ownedSkins: c.ownedSkins
+  }));
+  const stars = Math.max(0, earned - shopOwnedCost(owned));
+
+  state.days = days;
+  state.endless = endless;
+  state.collection = collection;
+  state.rejects = rejects;
+  state.proposals = accountUnionList(state.proposals, c.proposals, 30);
+  state.mpHistory = mpMerged.slice(-40);
+  state.streakBest = Math.max(Number(state.streakBest) || 0, sameSeason ? (Number(c.streakBest) || 0) : 0);
+  state.ownedSkins = owned;
+  state.starsEarnedTotal = earned;
+  state.stars = stars;
+  state.activeSkin = (typeof c.activeSkin === 'string' && c.activeSkin) ? c.activeSkin : (state.activeSkin || 'hero');
+  if (!skinIsUnlocked(state.activeSkin)) state.activeSkin = 'hero';
+}
+
+/* ---------- Синхронизация с Supabase ---------- */
+function accountOnStateSaved() {
+  if (!accountIsSignedIn() || !ACCOUNT.loadedUserId || ACCOUNT.applying) return;
+  accountScheduleSave(1200);
+}
+function accountScheduleSave(delay) {
+  window.clearTimeout(ACCOUNT.saveTimer);
+  ACCOUNT.saveTimer = window.setTimeout(() => { accountPushCloud(); }, delay || 1200);
+}
+async function accountEnsureProfile() {
+  const uid = ACCOUNT.user.id;
+  const client = ACCOUNT.client;
+  let { data, error } = await client.from('profiles').select('id,nickname,created_at').eq('id', uid).maybeSingle();
+  if (error) throw error;
+  if (data) { ACCOUNT.profile = data; return data; }
+  for (let i = 0; i < 4 && !data; i++) {
+    const raw = String(accountEmail() || 'player').split('@')[0].replace(/[^A-Za-zА-Яа-яЁё0-9_.-]/g, '').slice(0, 10);
+    const base = raw.length >= 2 ? raw : 'Player';
+    const nick = (base + '-' + randHex(2)).slice(0, 24);
+    const ins = await client.from('profiles').insert({ id: uid, nickname: nick }).select('id,nickname,created_at').single();
+    if (!ins.error) { data = ins.data; break; }
+    if (ins.error.code !== '23505') {
+      const again = await client.from('profiles').select('id,nickname,created_at').eq('id', uid).maybeSingle();
+      if (again.data) { data = again.data; break; }
+      throw ins.error;
+    }
+  }
+  if (!data) throw new Error('Не удалось создать профиль.');
+  ACCOUNT.profile = data;
+  return data;
+}
+async function accountPushCloudInternal() {
+  if (!accountIsSignedIn() || !ACCOUNT.client) return { ok: false, error: 'Вход не выполнен.' };
+  const uid = ACCOUNT.user.id;
+  const snap = accountCloudSnapshot();
+  const now = new Date().toISOString();
+  const row = {
+    user_id: uid,
+    data: snap,
+    best_score: snap.bestScore,
+    total_runs: accountTotalRuns(state),
+    stars: snap.stars,
+    earned_total: snap.starsEarnedTotal,
+    owned_skins: snap.ownedSkins,
+    active_skin: snap.activeSkin,
+    updated_at: now
+  };
+  try {
+    const { error } = await ACCOUNT.client.from('player_states').upsert(row, { onConflict: 'user_id' });
+    if (error) return { ok: false, error: accountErrorMessage(error) };
+    const dailyRows = [];
+    Object.keys(state.days || {}).forEach(k => {
+      const day = parseInt(k, 10);
+      const rec = state.days[k];
+      if (!Number.isFinite(day) || day < 1 || !rec || rec.bestScore == null) return;
+      dailyRows.push({
+        user_id: uid, day: day,
+        score: Math.max(0, Math.min(E.MAX_SCORE, Math.round(Number(rec.bestScore) || 0))),
+        updated_at: now
+      });
+    });
+    let warning = '';
+    if (dailyRows.length) {
+      const dr = await ACCOUNT.client.from('daily_scores').upsert(dailyRows, { onConflict: 'user_id,day' });
+      if (dr.error) warning = accountErrorMessage(dr.error);
+    }
+    return { ok: true, warning: warning };
+  } catch (e) {
+    return { ok: false, error: accountErrorMessage(e) };
+  }
+}
+async function accountPushCloud() {
+  if (!accountIsSignedIn() || !ACCOUNT.client || ACCOUNT.applying || !ACCOUNT.loadedUserId) return false;
+  if (ACCOUNT.pushing) { ACCOUNT.pendingPush = true; return false; }
+  ACCOUNT.pushing = true;
+  ACCOUNT.syncing = true;
+  updateAccountUI();
+  const res = await accountPushCloudInternal();
+  ACCOUNT.pushing = false;
+  ACCOUNT.syncing = false;
+  if (res.ok) {
+    ACCOUNT.lastSyncAt = new Date();
+    ACCOUNT.syncError = res.warning || '';
+  } else {
+    ACCOUNT.syncError = res.error;
+  }
+  updateAccountUI();
+  if (ACCOUNT.pendingPush) {
+    ACCOUNT.pendingPush = false;
+    accountScheduleSave(250);
+  }
+  return res.ok;
+}
+async function accountSyncNow(showToast) {
+  if (!accountIsSignedIn()) {
+    if (showToast) openAuthModal();
+    return false;
+  }
+  if (ACCOUNT.syncing) {
+    if (showToast) toast('Синхронизация уже идёт…');
+    return false;
+  }
+  ACCOUNT.syncing = true;
+  ACCOUNT.pushing = true;
+  ACCOUNT.syncError = '';
+  updateAccountUI();
+  try {
+    const uid = ACCOUNT.user.id;
+    const { data: row, error } = await ACCOUNT.client.from('player_states')
+      .select('user_id,data,best_score,stars,earned_total,owned_skins,active_skin,total_runs,updated_at')
+      .eq('user_id', uid).maybeSingle();
+    if (error) throw error;
+    if (row && row.data && Object.keys(row.data).length) {
+      accountMergeCloud(row);
+      state.ownerAccountId = uid;
+      ACCOUNT.applying = true;
+      saveState();
+      ACCOUNT.applying = false;
+    }
+    const res = await accountPushCloudInternal();
+    if (!res.ok) throw new Error(res.error);
+    ACCOUNT.lastSyncAt = new Date();
+    ACCOUNT.syncError = res.warning || '';
+    if (showToast) toast('Прогресс синхронизирован');
+    return true;
+  } catch (e) {
+    ACCOUNT.syncError = accountErrorMessage(e);
+    if (showToast) toast('Не удалось синхронизировать: ' + ACCOUNT.syncError, 'error');
+    return false;
+  } finally {
+    ACCOUNT.syncing = false;
+    ACCOUNT.pushing = false;
+    updateAccountUI();
+    if (currentRoute && currentRoute.name === 'profile') renderRoute({ keepScroll: true });
+    if (currentRoute && currentRoute.name === 'leaderboard' && typeof mountLeaderboardPage === 'function') mountLeaderboardPage();
+  }
+}
+async function accountLoadSignedIn(session) {
+  const uid = session.user.id;
+  ACCOUNT.user = session.user;
+  ACCOUNT.loading = true;
+  ACCOUNT.error = '';
+  updateAccountUI();
+  try {
+    await accountEnsureProfile();
+    const { data: row, error } = await ACCOUNT.client.from('player_states')
+      .select('user_id,data,best_score,stars,earned_total,owned_skins,active_skin,total_runs,updated_at')
+      .eq('user_id', uid).maybeSingle();
+    if (error) throw error;
+    if (state.ownerAccountId && state.ownerAccountId !== uid) {
+      const fresh = makeDefaultState();
+      fresh.sound = state.sound;
+      fresh.music = state.music;
+      fresh.reminder = state.reminder;
+      fresh.cookieOk = state.cookieOk;
+      state = fresh;
+    }
+    if (row && row.data && Object.keys(row.data).length) accountMergeCloud(row);
+    state.ownerAccountId = uid;
+    ACCOUNT.applying = true;
+    saveState();
+    ACCOUNT.applying = false;
+    ACCOUNT.loadedUserId = uid;
+    const res = await accountPushCloudInternal();
+    if (res.ok) {
+      ACCOUNT.lastSyncAt = new Date();
+      ACCOUNT.syncError = res.warning || '';
+    } else {
+      ACCOUNT.syncError = res.error;
+    }
+    ACCOUNT.loading = false;
+    ACCOUNT.ready = true;
+  } catch (e) {
+    ACCOUNT.loading = false;
+    ACCOUNT.ready = true;
+    ACCOUNT.error = accountErrorMessage(e);
+  }
+  updateAccountUI();
+  if (currentRoute && currentRoute.name === 'profile') renderRoute({ keepScroll: true });
+  if (currentRoute && currentRoute.name === 'leaderboard' && typeof mountLeaderboardPage === 'function') mountLeaderboardPage();
+  if (ACCOUNT.error && !ACCOUNT.errorShown) {
+    ACCOUNT.errorShown = true;
+    toast('Не удалось загрузить аккаунт: ' + ACCOUNT.error, 'error');
+  }
+}
+function accountHandleSession(session, event) {
+  if (!session || !session.user) return Promise.resolve();
+  ACCOUNT.user = session.user;
+  if (ACCOUNT.loadedUserId === session.user.id && ACCOUNT.ready) {
+    updateAccountUI();
+    return Promise.resolve();
+  }
+  if (ACCOUNT.loadPromise && ACCOUNT.loadingUserId === session.user.id) return ACCOUNT.loadPromise;
+  ACCOUNT.loadingUserId = session.user.id;
+  ACCOUNT.loadPromise = accountLoadSignedIn(session).catch(e => {
+    ACCOUNT.loading = false;
+    ACCOUNT.ready = true;
+    ACCOUNT.error = accountErrorMessage(e);
+    updateAccountUI();
+  }).then(() => {
+    ACCOUNT.loadPromise = null;
+    ACCOUNT.loadingUserId = null;
+  });
+  return ACCOUNT.loadPromise;
+}
+function accountHandleSignedOut() {
+  ACCOUNT.user = null;
+  ACCOUNT.profile = null;
+  ACCOUNT.loadedUserId = null;
+  ACCOUNT.loading = false;
+  ACCOUNT.error = '';
+  ACCOUNT.errorShown = false;
+  ACCOUNT.syncError = '';
+  ACCOUNT.ready = true;
+  updateAccountUI();
+  if (currentRoute && currentRoute.name === 'profile') renderRoute({ keepScroll: true });
+}
+async function accountHandleAuthCallback(callback) {
+  ACCOUNT.ready = false;
+  try {
+    if (callback.type === 'hash') {
+      const hp = callback.params;
+      const errText = hp.get('error_description') || hp.get('error') || '';
+      if (errText && !hp.get('access_token')) {
+        ACCOUNT.error = accountErrorMessage({ message: errText });
+        ACCOUNT.ready = true;
+        updateAccountUI();
+        toast('Не удалось войти: ' + ACCOUNT.error, 'error');
+        return;
+      }
+      const access_token = hp.get('access_token');
+      const refresh_token = hp.get('refresh_token');
+      if (!access_token || !refresh_token) { ACCOUNT.ready = true; updateAccountUI(); return; }
+      const res = await ACCOUNT.client.auth.setSession({ access_token: access_token, refresh_token: refresh_token });
+      if (res.error) {
+        ACCOUNT.error = accountErrorMessage(res.error);
+        ACCOUNT.ready = true;
+        updateAccountUI();
+        toast('Не удалось войти: ' + ACCOUNT.error, 'error');
+        return;
+      }
+      await accountHandleSession(res.data.session, 'SIGNED_IN');
+      if (accountIsSignedIn()) toast('Вход выполнен. Прогресс синхронизируется.');
+    } else if (callback.type === 'code') {
+      const res = await ACCOUNT.client.auth.exchangeCodeForSession(callback.code);
+      if (res.error) {
+        ACCOUNT.error = accountErrorMessage(res.error);
+        ACCOUNT.ready = true;
+        updateAccountUI();
+        toast('Не удалось войти: ' + ACCOUNT.error, 'error');
+        return;
+      }
+      await accountHandleSession(res.data.session, 'SIGNED_IN');
+      if (accountIsSignedIn()) toast('Вход выполнен. Прогресс синхронизируется.');
+    }
+  } catch (e) {
+    ACCOUNT.error = accountErrorMessage(e);
+    ACCOUNT.ready = true;
+    updateAccountUI();
+    toast('Не удалось войти: ' + ACCOUNT.error, 'error');
+  }
+}
+function initAccountOnBoot() {
+  let callback = null;
+  try {
+    const rawHash = String(location.hash || '');
+    if (rawHash && rawHash.charAt(0) === '#') {
+      const hp = new URLSearchParams(rawHash.slice(1));
+      const at = hp.get('access_token');
+      const err = hp.get('error');
+      const ed = hp.get('error_description');
+      if (at || (err && ed)) {
+        callback = { type: 'hash', params: hp };
+        try { history.replaceState(null, '', location.pathname + location.search + '#/profile'); }
+        catch (e) { try { location.hash = '#/profile'; } catch (e2) {} }
+      }
+    }
+    if (!callback) {
+      const qp = new URLSearchParams(location.search || '');
+      if (qp.get('code')) {
+        callback = { type: 'code', code: qp.get('code') };
+        try {
+          const u = new URL(location.href);
+          u.searchParams.delete('code');
+          u.searchParams.delete('state');
+          history.replaceState(null, '', u.pathname + u.search + (u.hash || '#/profile'));
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+  if (!accountClient()) {
+    ACCOUNT.ready = true;
+    ACCOUNT.unavailable = true;
+    updateAccountUI();
+    return;
+  }
+  ACCOUNT.client.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT') {
+      window.setTimeout(() => { accountHandleSignedOut(); }, 0);
+    } else if (session && session.user) {
+      window.setTimeout(() => { accountHandleSession(session, event); }, 0);
+    }
+  });
+  if (callback) {
+    accountHandleAuthCallback(callback);
+  } else {
+    ACCOUNT.client.auth.getSession().then(res => {
+      const session = res && res.data && res.data.session;
+      if (session) accountHandleSession(session, 'INITIAL');
+      else { ACCOUNT.ready = true; updateAccountUI(); }
+    }).catch(() => { ACCOUNT.ready = true; updateAccountUI(); });
+  }
+  updateAccountUI();
+}
+
+/* ---------- Интерфейс аккаунта ---------- */
+function accountSyncStatusText() {
+  if (ACCOUNT.unavailable) return 'Сервис аккаунтов недоступен: нет связи с Supabase.';
+  if (ACCOUNT.loading) return 'Загружаем облачные данные…';
+  if (ACCOUNT.error) return 'Ошибка аккаунта: ' + ACCOUNT.error;
+  if (ACCOUNT.syncing) return 'Синхронизируем…';
+  if (ACCOUNT.syncError) return 'Не удалось сохранить в облако: ' + ACCOUNT.syncError;
+  if (ACCOUNT.lastSyncAt) {
+    let t = '';
+    try { t = ACCOUNT.lastSyncAt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }); } catch (e) { t = ''; }
+    return 'Синхронизировано' + (t ? ' в ' + t : '') + ' · облако активно';
+  }
+  return 'Облако подключено';
+}
+function updateAccountUI() {
+  const signed = accountIsSignedIn();
+  const btn = $('#headerAccountBtn');
+  const label = $('#headerAccountLabel');
+  if (btn) {
+    btn.classList.toggle('is-signed-in', signed);
+    btn.setAttribute('aria-label', signed ? 'Профиль: ' + accountNickname() : 'Войти в аккаунт');
+    btn.title = signed ? 'Профиль и аккаунт' : 'Войти в аккаунт';
+  }
+  if (label) label.textContent = signed ? accountNickname() : 'Войти';
+  const status = accountSyncStatusText();
+  const ps = $('#profileSyncStatus'); if (ps) ps.textContent = status;
+  const pa = $('#profileAccountStatus'); if (pa) pa.textContent = status;
+  const ss = $('#settingsAccountStatus'); if (ss) ss.textContent = status;
+  const note = $('#globalBoardNote');
+  if (note) {
+    note.innerHTML = signed
+      ? 'Ты попадаешь в таблицу после синхронизации завершённого забега. Прогресс сохраняется в аккаунте.'
+      : 'Играть можно без аккаунта. <button class="link-btn" type="button" data-action="account-open">Войди</button>, чтобы попасть в глобальный рейтинг.';
+  }
+  const syncBtn = $('#profileSyncBtn');
+  if (syncBtn) syncBtn.disabled = !!ACCOUNT.syncing || !!ACCOUNT.loading;
+}
+function accountSettingsCardHTML() {
+  if (!accountIsSignedIn()) {
+    return '<p>Гостевой режим: прогресс хранится в этом браузере. Войди, чтобы синхронизировать его между устройствами и попасть в глобальный рейтинг.</p>' +
+      '<button class="btn btn-primary btn-block" type="button" data-action="account-open">' + icon('user') + ' Войти или создать аккаунт</button>';
+  }
+  return '<p><strong>' + esc(accountNickname()) + '</strong><br>' + esc(accountEmail() || '') + '</p>' +
+    '<p class="fine" id="settingsAccountStatus">' + esc(accountSyncStatusText()) + '</p>' +
+    '<div class="settings-account-actions"><a class="btn btn-cyan btn-sm" href="#/profile">Профиль</a><button class="btn btn-ghost btn-sm" type="button" data-action="account-sync">Синхронизировать</button></div>';
+}
+
+/* ---------- Вход по email-ссылке и Google ---------- */
+function accountSetAuthStatus(text, kind) {
+  const el = $('#accountAuthStatus');
+  if (!el) return;
+  el.className = 'auth-status' + (kind ? ' is-' + kind : '');
+  el.textContent = text || '';
+}
+function accountUpdateAuthModal() {
+  const btn = $('#accountSendBtn');
+  if (!btn) return;
+  const input = $('#accountEmailInput');
+  const email = input ? input.value.trim().toLowerCase() : '';
+  const waiting = !!ACCOUNT.sentEmail && email === ACCOUNT.sentEmail && Date.now() < ACCOUNT.resendUntil;
+  const secs = waiting ? Math.ceil((ACCOUNT.resendUntil - Date.now()) / 1000) : 0;
+  btn.disabled = !!ACCOUNT.authBusy || secs > 0;
+  btn.textContent = ACCOUNT.authBusy ? 'Отправляем…' : (waiting ? 'Отправить ещё раз через ' + secs + ' с' : (ACCOUNT.sentEmail && email === ACCOUNT.sentEmail ? 'Отправить ещё раз' : 'Получить ссылку для входа'));
+  const help = $('#accountEmailHelp');
+  if (help) {
+    if (ACCOUNT.sentEmail && email === ACCOUNT.sentEmail) help.textContent = 'Письмо отправлено на ' + ACCOUNT.sentEmail + '. Открой его и перейди по ссылке — вход произойдёт автоматически.';
+    else help.textContent = 'Пришлём одноразовую ссылку для входа. Пароль не нужен.';
+  }
+}
+function accountUpdateGoogleButton() {
+  const btn = $('#accountGoogleBtn');
+  const note = $('#accountGoogleNote');
+  if (!btn) return;
+  const enabled = !!(ACCOUNT.providers && ACCOUNT.providers.google);
+  btn.disabled = !!ACCOUNT.authBusy;
+  if (note) note.textContent = enabled
+    ? 'Откроется страница Google для выбора аккаунта.'
+    : (ACCOUNT.providersLoaded ? 'Google-вход пока не настроен владельцем сайта. Вход по email уже работает.' : 'Если Google-вход настроен, откроется окно Google. Вход по email уже работает.');
+}
+async function accountLoadProviders() {
+  const cfg = window.SD_SUPABASE || {};
+  if (!cfg.url || !cfg.anonKey) { ACCOUNT.providersLoaded = true; accountUpdateGoogleButton(); return; }
+  try {
+    const res = await fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey } });
+    if (res.ok) {
+      const j = await res.json();
+      ACCOUNT.providers = j && j.external ? j.external : null;
+    }
+  } catch (e) {}
+  ACCOUNT.providersLoaded = true;
+  accountUpdateGoogleButton();
+}
+function openAuthModal() {
+  window.clearInterval(ACCOUNT.authTimer);
+  ACCOUNT.authBusy = false;
+  ACCOUNT.sentEmail = '';
+  ACCOUNT.resendUntil = 0;
+  openModal({
+    title: 'Вход в SpikeDaily',
+    size: 'sm',
+    bodyHTML: '<p class="modal-text">Войди по email — пришлём одноразовую ссылку. Пароль не нужен, а гостевой прогресс на этом устройстве можно перенести в аккаунт.</p>' +
+      '<form id="accountAuthForm" class="auth-form" novalidate>' +
+        '<label class="input-label" for="accountEmailInput">Email</label>' +
+        '<input class="text-input auth-input" id="accountEmailInput" name="email" type="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" data-autofocus>' +
+        '<p class="input-help" id="accountEmailHelp">Пришлём одноразовую ссылку для входа. Пароль не нужен.</p>' +
+        '<button class="btn btn-primary btn-block" id="accountSendBtn" type="submit">Получить ссылку для входа</button>' +
+      '</form>' +
+      '<div class="auth-divider"><span>или</span></div>' +
+      '<button class="btn btn-cyan btn-block" id="accountGoogleBtn" type="button" data-action="account-google">Войти через Google</button>' +
+      '<p class="fine" id="accountGoogleNote">Если Google-вход настроен, откроется окно Google. Вход по email уже работает.</p>' +
+      '<div class="auth-status" id="accountAuthStatus" role="status" aria-live="polite"></div>',
+    footerHTML: '<button class="btn btn-ghost" type="button" data-action="close-modal">Закрыть</button>',
+    onClose: () => { window.clearInterval(ACCOUNT.authTimer); ACCOUNT.authTimer = 0; },
+    onMount: (m) => {
+      const form = m.querySelector('#accountAuthForm');
+      const input = m.querySelector('#accountEmailInput');
+      if (form) form.addEventListener('submit', e => { e.preventDefault(); accountSendOtp(); });
+      if (input) input.addEventListener('input', accountUpdateAuthModal);
+      ACCOUNT.authTimer = window.setInterval(accountUpdateAuthModal, 500);
+      accountUpdateAuthModal();
+      accountUpdateGoogleButton();
+    }
+  });
+}
+async function accountSendOtp() {
+  const input = $('#accountEmailInput');
+  const email = input ? input.value.trim().toLowerCase() : (ACCOUNT.sentEmail || '');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    accountSetAuthStatus('Введи корректный email, например player@example.com.', 'error');
+    if (input) input.focus();
+    return;
+  }
+  if (!accountClient()) {
+    accountSetAuthStatus('Сервис входа недоступен: проверь подключение к интернету.', 'error');
+    return;
+  }
+  if (ACCOUNT.authBusy) return;
+  if (ACCOUNT.sentEmail === email && Date.now() < ACCOUNT.resendUntil) {
+    accountSetAuthStatus('Письмо уже отправлено. Подожди немного перед повторной отправкой.', 'info');
+    return;
+  }
+  ACCOUNT.authBusy = true;
+  accountUpdateAuthModal();
+  accountUpdateGoogleButton();
+  accountSetAuthStatus('Отправляем письмо…', 'info');
+  try {
+    const res = await ACCOUNT.client.auth.signInWithOtp({
+      email: email,
+      options: { shouldCreateUser: true, emailRedirectTo: accountRedirectUrl() }
+    });
+    ACCOUNT.authBusy = false;
+    if (res && res.error) {
+      accountSetAuthStatus(accountErrorMessage(res.error), 'error');
+      accountUpdateAuthModal();
+      return;
+    }
+    ACCOUNT.sentEmail = email;
+    ACCOUNT.resendUntil = Date.now() + 60000;
+    accountSetAuthStatus('Письмо отправлено на ' + email + '. Открой его и перейди по ссылке — вход произойдёт автоматически. Ссылка одноразовая; если письма нет, проверь «Спам».', 'ok');
+  } catch (e) {
+    ACCOUNT.authBusy = false;
+    accountSetAuthStatus(accountErrorMessage(e), 'error');
+  }
+  accountUpdateAuthModal();
+  accountUpdateGoogleButton();
+}
+async function accountGoogleLogin() {
+  if (!accountClient()) {
+    accountSetAuthStatus('Сервис входа недоступен: проверь подключение к интернету.', 'error');
+    return;
+  }
+  if (!ACCOUNT.providersLoaded) await accountLoadProviders();
+  if (!ACCOUNT.providers || !ACCOUNT.providers.google) {
+    accountUpdateGoogleButton();
+    accountSetAuthStatus('Google-вход пока не настроен владельцем сайта. Используй вход по email.', 'info');
+    return;
+  }
+  try {
+    const res = await ACCOUNT.client.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: accountRedirectUrl(), queryParams: { prompt: 'select_account' } }
+    });
+    if (res && res.error) accountSetAuthStatus(accountErrorMessage(res.error), 'error');
+  } catch (e) {
+    accountSetAuthStatus(accountErrorMessage(e), 'error');
+  }
+}
+async function accountLogout() {
+  if (!accountIsSignedIn() && !ACCOUNT.client) return;
+  try {
+    if (ACCOUNT.client) await ACCOUNT.client.auth.signOut();
+  } catch (e) {}
+  window.clearTimeout(ACCOUNT.saveTimer);
+  accountHandleSignedOut();
+  toast('Вы вышли из аккаунта. Локальный прогресс остался на устройстве.');
+  if (currentRoute && currentRoute.name === 'profile') renderRoute({ keepScroll: true });
+  if (currentRoute && currentRoute.name === 'leaderboard' && typeof mountLeaderboardPage === 'function') mountLeaderboardPage();
+}
+function accountOpenEntry() {
+  if (accountIsSignedIn()) {
+    if (location.hash === '#/profile') renderRoute();
+    else location.hash = '#/profile';
+    return;
+  }
+  openAuthModal();
+}
+function accountForceSync() {
+  if (!accountIsSignedIn()) { openAuthModal(); return; }
+  accountSyncNow(true);
+}
+async function accountSaveNickname() {
+  if (!accountIsSignedIn() || ACCOUNT.savingNick) return;
+  const input = $('#profileNicknameInput');
+  const nick = input ? input.value.trim().replace(/\s+/g, ' ') : '';
+  if (nick.length < 2 || nick.length > 24) {
+    toast('Ник должен быть от 2 до 24 символов.');
+    if (input) input.focus();
+    return;
+  }
+  if (!/^[A-Za-zА-Яа-яЁё0-9 _.\-]+$/.test(nick)) {
+    toast('В нике можно использовать буквы, цифры, пробел, точку, дефис и подчёркивание.');
+    if (input) input.focus();
+    return;
+  }
+  ACCOUNT.savingNick = true;
+  try {
+    const res = await ACCOUNT.client.from('profiles')
+      .update({ nickname: nick, updated_at: new Date().toISOString() })
+      .eq('id', ACCOUNT.user.id)
+      .select('id,nickname,created_at')
+      .single();
+    if (res.error) {
+      toast(res.error.code === '23505' ? 'Такой ник уже занят. Попробуй другой.' : accountErrorMessage(res.error), 'error');
+      return;
+    }
+    ACCOUNT.profile = res.data;
+    updateAccountUI();
+    toast('Ник сохранён');
+    if (currentRoute && currentRoute.name === 'profile') renderRoute({ keepScroll: true });
+  } catch (e) {
+    toast(accountErrorMessage(e), 'error');
+  } finally {
+    ACCOUNT.savingNick = false;
+  }
+}
+
+function accountDeleteOpen() {
+  if (!accountIsSignedIn()) { openAuthModal(); return; }
+  openModal({
+    title: 'Удалить аккаунт?',
+    size: 'sm',
+    bodyHTML: '<p class="modal-text">Аккаунт <b>' + esc(accountEmail() || accountNickname()) + '</b> и облачный прогресс будут удалены навсегда: профиль, ник, серия, результаты дней, коллекция, звёзды, скины и история комнат в облаке.</p>' +
+      '<p class="modal-text">Локальный прогресс в этом браузере останется — его можно сбросить в настройках. Войти в удалённый аккаунт снова будет нельзя. Это действие нельзя отменить.</p>',
+    footerHTML: '<button class="btn btn-ghost" type="button" data-action="close-modal">Отмена</button><button class="btn btn-danger" type="button" data-action="account-delete-confirm">Удалить навсегда</button>'
+  });
+}
+async function accountDeleteAccount() {
+  if (!accountIsSignedIn() || ACCOUNT.deleting) return;
+  ACCOUNT.deleting = true;
+  ACCOUNT.syncing = true;
+  updateAccountUI();
+  try {
+    const res = await ACCOUNT.client.rpc('sd_delete_my_account');
+    if (res.error) throw res.error;
+    window.clearTimeout(ACCOUNT.saveTimer);
+    try { await ACCOUNT.client.auth.signOut(); } catch (e) {}
+    closeModal({ restoreFocus: false });
+    state.ownerAccountId = null;
+    ACCOUNT.applying = true;
+    saveState();
+    ACCOUNT.applying = false;
+    accountHandleSignedOut();
+    toast('Аккаунт и облачные данные удалены. Локальный прогресс остался на устройстве.');
+    if (currentRoute && currentRoute.name === 'profile') renderRoute({ keepScroll: true });
+    if (currentRoute && currentRoute.name === 'leaderboard' && typeof mountLeaderboardPage === 'function') mountLeaderboardPage();
+  } catch (e) {
+    toast('Не удалось удалить аккаунт: ' + accountErrorMessage(e), 'error');
+  } finally {
+    ACCOUNT.deleting = false;
+    ACCOUNT.syncing = false;
+    updateAccountUI();
+  }
+}
+
+/* ---------- Страница профиля ---------- */
+function profilePageHTML() {
+  if (!accountIsSignedIn()) {
+    return '<section class="page"><div class="wrap">' +
+      pageHeroHTML('Аккаунт', 'Профиль и облачный прогресс', 'Войди по email — без пароля. Прогресс сохранится в аккаунте, а лучший забег попадёт в глобальный рейтинг. Без аккаунта игра тоже работает: данные остаются в этом браузере.') +
+      '<div class="prose-layout"><div class="prose-panel"><h2>Что даёт аккаунт</h2>' +
+        '<ul class="prose-list"><li>Облачное сохранение серии, дней, бесконечных забегов, коллекции, звёзд и скинов.</li><li>Вход на другом устройстве: прогресс подтянется из облака.</li><li>Ник и место в глобальном рейтинге за всё время и за сегодня.</li><li>Гостевой режим остаётся: без входа всё работает локально.</li></ul>' +
+        '<p>Войти можно по одноразовой ссылке из письма. Пароль не нужен. Если аккаунта ещё нет, он создастся автоматически после перехода по ссылке.</p>' +
+        '<button class="btn btn-primary btn-lg" type="button" data-action="account-open">' + icon('user') + ' Войти или создать аккаунт</button>' +
+      '</div><aside class="scoring-aside"><div class="side-card"><h2>Как это работает</h2><ol class="prose-list"><li>Введи email и открой ссылку из письма в этом браузере.</li><li>Настрой ник в профиле.</li><li>Играй как обычно — прогресс синхронизируется автоматически.</li></ol><p class="fine">Пока аккаунт не создан, все данные остаются только в этом браузере.</p></div>' +
+      (ACCOUNT.unavailable ? '<div class="side-card"><h2>Сервис недоступен</h2><p>Не удалось подключиться к Supabase. Проверь интернет и обнови страницу.</p></div>' : '') +
+      '</aside></div></div></section>';
+  }
+  const name = accountNickname();
+  const best = accountBestScore(state);
+  const div = divisionForScore(best);
+  const sk = E.computeStreakState(state.days || {}, E.todayNumber());
+  const streakBest = Math.max(state.streakBest || 0, sk.best || 0);
+  const currentStreak = Math.max(0, Number(sk.current) || 0);
+  const nickValue = ACCOUNT.profile && ACCOUNT.profile.nickname ? ACCOUNT.profile.nickname : name;
+  return '<section class="page"><div class="wrap">' +
+    pageHeroHTML('Аккаунт', 'Профиль', 'Облачный прогресс, публичный ник и глобальный рейтинг. Прогресс синхронизируется автоматически после забегов, покупок и синхронизации.') +
+    '<div class="profile-grid"><div class="side-card profile-card"><div class="profile-head">' + cubeSvg(activeCubeId(), 'profile-cube') +
+      '<div><p class="mini-label">Игрок</p><h2 id="profileNicknameHeading">' + esc(name) + '</h2><p class="profile-email">' + esc(accountEmail() || 'Email не указан') + '</p><p class="profile-status" id="profileSyncStatus">' + esc(accountSyncStatusText()) + '</p></div></div>' +
+      '<form class="profile-form" id="profileNicknameForm" novalidate><label class="input-label" for="profileNicknameInput">Ник в рейтинге</label><div class="profile-form-row"><input class="text-input" id="profileNicknameInput" type="text" maxlength="24" minlength="2" autocomplete="nickname" value="' + esc(nickValue) + '"><button class="btn btn-primary" type="button" data-action="account-save-nickname">Сохранить</button></div><p class="input-help">2–24 символа: буквы, цифры, пробел, точка, дефис, подчёркивание. Ник виден в глобальном рейтинге.</p></form>' +
+      '<div class="profile-actions"><button class="btn btn-cyan" id="profileSyncBtn" type="button" data-action="account-sync">Синхронизировать</button><button class="btn btn-ghost" type="button" data-action="account-logout">Выйти</button><button class="btn btn-danger" type="button" data-action="account-delete-open">Удалить аккаунт…</button></div>' +
+      '<p class="fine">Выход не удаляет локальный прогресс на этом устройстве. Удаление аккаунта навсегда стирает облачные данные; локальный прогресс остаётся в браузере и сбрасывается отдельно в настройках.</p></div>' +
+      '<div class="profile-side"><div class="collection-stats profile-stats">' +
+        '<div class="stat-panel"><span>Лучший забег</span><strong>' + esc(E.progressInfo(best).label) + '</strong><p>' + best + ' из ' + E.MAX_SCORE + ' очков</p></div>' +
+        '<div class="stat-panel"><span>Дивизион</span><strong>' + esc(div.name) + '</strong><p>По лучшему забегу</p></div>' +
+        '<div class="stat-panel"><span>Серия</span><strong>' + currentStreak + ' ' + daysWord(currentStreak) + '</strong><p>Лучшая: ' + streakBest + ' ' + daysWord(streakBest) + '</p></div>' +
+        '<div class="stat-panel"><span>Звёзды</span><strong>' + Math.max(0, Math.floor(Number(state.stars) || 0)) + ' ★</strong><p>В магазине скинов</p></div>' +
+      '</div>' +
+      '<div class="side-card"><h2>Синхронизация</h2><p>Серия, результаты дней и бесконечных забегов, коллекция, звёзды, скины и история комнат сохраняются в облаке после каждого забега и покупки.</p><p class="fine">Настройки звука, музыки и напоминаний остаются на каждом устройстве отдельно. Ответы и очки считаются в браузере, поэтому рейтинг дружеский, без античита.</p><div id="profileAccountStatus" class="profile-status">' + esc(accountSyncStatusText()) + '</div></div></div></div>' +
+  '</div></section>';
+}
+function mountProfilePage() {
+  const form = $('#profileNicknameForm');
+  if (form) form.addEventListener('submit', e => { e.preventDefault(); accountSaveNickname(); });
+  updateAccountUI();
+}
+
+/* ---------- Глобальный рейтинг ---------- */
+function accountGlobalLeaderboardHTML() {
+  const signed = accountIsSignedIn();
+  return '<div class="panel global-board" id="globalBoard"><div class="card-head"><div><h2>Глобальный рейтинг</h2><p class="fine">Лучшие результаты игроков с аккаунтами. Рейтинг дружеский: очки считаются в браузере.</p></div><button class="btn btn-ghost btn-sm" type="button" data-action="account-refresh-board">Обновить</button></div>' +
+    '<div class="board-grid"><div><h3>За всё время</h3><div id="globalBoardAll" class="board-list" aria-live="polite"><p class="board-empty">Загружаем…</p></div></div>' +
+    '<div><h3>Сегодня · день ' + E.todayNumber() + '</h3><div id="globalBoardDay" class="board-list" aria-live="polite"><p class="board-empty">Загружаем…</p></div></div></div>' +
+    '<p class="fine" id="globalBoardNote">' + (signed ? 'Ты попадаешь в таблицу после синхронизации завершённого забега. Прогресс сохраняется в аккаунте.' : 'Играть можно без аккаунта. <button class="link-btn" type="button" data-action="account-open">Войди</button>, чтобы попасть в глобальный рейтинг.') + '</p></div>';
+}
+function accountBoardRowsHTML(rows, kind) {
+  if (!Array.isArray(rows) || !rows.length) {
+    return '<p class="board-empty">' + (kind === 'day' ? 'Сегодня здесь пока пусто. Сыграй забег дня и стань первым!' : 'Пока нет игроков с результатами. Стань первым!') + '</p>';
+  }
+  return '<ol class="board-rows">' + rows.map(r => {
+    const score = Math.max(0, Math.round(Number(kind === 'day' ? r.score : r.best_score) || 0));
+    const div = divisionForScore(score);
+    const self = !!r.is_self || (accountIsSignedIn() && r.user_id === ACCOUNT.user.id);
+    return '<li class="board-row' + (self ? ' is-self' : '') + '"><span class="board-place">' + esc(r.place == null ? '' : r.place) + '</span>' +
+      '<span class="board-name">' + esc(r.nickname || 'Игрок') + (self ? ' <span class="badge badge-live">Ты</span>' : '') + '</span>' +
+      '<span class="board-div">' + esc(div.name) + '</span><span class="board-score">' + score + '</span></li>';
+  }).join('') + '</ol>';
+}
+async function mountLeaderboardPage(showToast) {
+  const allEl = $('#globalBoardAll');
+  const dayEl = $('#globalBoardDay');
+  if (!allEl && !dayEl) return;
+  const client = accountClient();
+  if (!client) {
+    if (allEl) allEl.innerHTML = '<p class="board-empty">Глобальный рейтинг недоступен: нет подключения к Supabase.</p>';
+    if (dayEl) dayEl.innerHTML = '<p class="board-empty">Проверь интернет и обнови страницу.</p>';
+    return;
+  }
+  if (allEl) allEl.innerHTML = '<p class="board-empty">Загружаем…</p>';
+  if (dayEl) dayEl.innerHTML = '<p class="board-empty">Загружаем…</p>';
+  try {
+    const today = E.todayNumber();
+    const results = await Promise.all([
+      client.rpc('sd_leaderboard', { p_limit: 20 }),
+      client.rpc('sd_daily_leaderboard', { p_day: today, p_limit: 20 })
+    ]);
+    const allRes = results[0];
+    const dayRes = results[1];
+    if (allEl) allEl.innerHTML = allRes.error ? '<p class="board-empty">Рейтинг временно недоступен.</p>' : accountBoardRowsHTML(allRes.data, 'all');
+    if (dayEl) dayEl.innerHTML = dayRes.error ? '<p class="board-empty">Рейтинг временно недоступен.</p>' : accountBoardRowsHTML(dayRes.data, 'day');
+    ACCOUNT.boardError = (allRes.error || dayRes.error) ? accountErrorMessage(allRes.error || dayRes.error) : '';
+    if ((allRes.error || dayRes.error) && showToast) toast('Не удалось загрузить глобальный рейтинг.', 'error');
+  } catch (e) {
+    ACCOUNT.boardError = accountErrorMessage(e);
+    if (allEl) allEl.innerHTML = '<p class="board-empty">Рейтинг временно недоступен.</p>';
+    if (dayEl) dayEl.innerHTML = '<p class="board-empty">Проверь интернет и попробуй ещё раз.</p>';
+    if (showToast) toast('Не удалось загрузить глобальный рейтинг.', 'error');
+  }
+}
 
 
 /* ===== app-30-boot.js ===== */
@@ -6192,7 +7324,8 @@ const ROUTE_META = {
   faq: { title: 'FAQ — SpikeDaily', desc: 'Частые вопросы о SpikeDaily: задания дня, таймер, редкость ответов, серия, архив и офлайн-версия.' },
   about: { title: 'О сайте — SpikeDaily', desc: 'SpikeDaily — неофициальный фанатский ежедневный забег по Geometry Dash. О проекте, оригинальных ассетах и планах.' },
   privacy: { title: 'Приватность — SpikeDaily', desc: 'Политика конфиденциальности SpikeDaily: локальное хранение прогресса, отсутствие аналитики и рекламы.' },
-  settings: { title: 'Настройки — SpikeDaily', desc: 'Настройки SpikeDaily: музыка, звук, напоминания и сброс локального прогресса.' },
+  settings: { title: 'Настройки — SpikeDaily', desc: 'Настройки SpikeDaily: музыка, звук, напоминания, аккаунт и сброс локального прогресса.' },
+  profile: { title: 'Профиль и аккаунт — SpikeDaily', desc: 'Профиль SpikeDaily: вход по email, синхронизация прогресса между устройствами, звёзды, скины и место в глобальном рейтинге.' },
   leaderboard: { title: 'Рейтинг и дивизионы — SpikeDaily', desc: 'Личный рейтинг SpikeDaily: лучшие забеги, шесть дивизионов и история комнат друзей.' },
   shop: { title: 'Магазин скинов — SpikeDaily', desc: 'Магазин косметических скинов SpikeDaily за звёзды, которые начисляются за завершённые забеги.' },
   notFound: { title: 'Страница не найдена — SpikeDaily', desc: 'Такой страницы нет. Вернись к забегу дня SpikeDaily.' }
@@ -6219,7 +7352,7 @@ function parseRoute() {
     const map = {
       result: 'result', archive: 'archive', unlimited: 'unlimited', collection: 'collection', modes: 'modes',
       multiplayer: 'multiplayer', shop: 'shop',
-      settings: 'settings', faq: 'faq', about: 'about', privacy: 'privacy',
+      settings: 'settings', profile: 'profile', faq: 'faq', about: 'about', privacy: 'privacy',
       'how-to-play': 'howToPlay', 'how-scoring-works': 'howScoring', leaderboard: 'leaderboard'
     };
     if (map[seg[0]]) return { name: map[seg[0]], slug: seg[0], hash: '#/' + seg[0] };
@@ -6286,6 +7419,7 @@ function renderRoute(opts) {
       case 'about': html = aboutPageHTML(); break;
       case 'privacy': html = privacyPageHTML(); break;
       case 'settings': html = settingsPageHTML(); break;
+      case 'profile': html = profilePageHTML(); break;
       case 'leaderboard': html = leaderboardPageHTML(); break;
       case 'landing': html = landingPageHTML(route.slug); break;
       default: html = notFoundPageHTML();
@@ -6293,12 +7427,15 @@ function renderRoute(opts) {
     $('#app').innerHTML = html;
     if (route.name === 'result') bindResultPage();
     if (route.name === 'multiplayer') mountMultiplayerPage();
+    if (route.name === 'profile' && typeof mountProfilePage === 'function') mountProfilePage();
+    if (route.name === 'leaderboard' && typeof mountLeaderboardPage === 'function') mountLeaderboardPage();
   }
   if (opts.keepScroll) { try { window.scrollTo(0, scrollY); } catch (e) {} }
   else { try { window.scrollTo(0, 0); } catch (e) {} }
   updateSoundUI();
   if (typeof updateMusicUI === 'function') updateMusicUI();
   updateReminderUI();
+  if (typeof updateAccountUI === 'function') updateAccountUI();
 }
 function onHashChange() {
   if (activeRun && activeRun.phase !== 'finishing' && location.hash !== activeRun.routerHash) {
@@ -6411,6 +7548,15 @@ function onDocumentActionClick(e) {
     case 'mp-mode-rush': mpActionSetMode('rush'); break;
     case 'shop-buy': buyShopSkin(el.getAttribute('data-skin')); break;
     case 'skin-equip': equipSkin(el.getAttribute('data-skin')); break;
+    case 'account-open': accountOpenEntry(); break;
+    case 'account-send-otp': accountSendOtp(); break;
+    case 'account-google': accountGoogleLogin(); break;
+    case 'account-sync': accountForceSync(); break;
+    case 'account-logout': accountLogout(); break;
+    case 'account-delete-open': accountDeleteOpen(); break;
+    case 'account-delete-confirm': accountDeleteAccount(); break;
+    case 'account-save-nickname': accountSaveNickname(); break;
+    case 'account-refresh-board': if (typeof mountLeaderboardPage === 'function') mountLeaderboardPage(true); break;
     default: break;
   }
 }
@@ -6448,10 +7594,12 @@ function initFaqJsonLd() {
 /* ---------- Публичный отладочный API (для проверки сценариев) ---------- */
 function initDebugApi() {
   window.SpikeDaily = {
-    version: '0.1.0',
+    version: '0.3.0',
     engine: E,
     data: D,
     getState() { return JSON.parse(JSON.stringify(state)); },
+    getAccount() { return typeof accountDebugInfo === 'function' ? accountDebugInfo() : null; },
+    getAccountClient() { return typeof accountClient === 'function' ? accountClient() : null; },
     getActiveRun() { return activeRun; },
     getRoute() { return currentRoute; },
     getMultiplayer() {
@@ -6502,6 +7650,7 @@ function initDebugApi() {
 /* ---------- Запуск ---------- */
 function bootSpikeDaily() {
   initFaqJsonLd();
+  if (typeof initAccountOnBoot === 'function') initAccountOnBoot();
   applyQueryParams();
   initCookieBanner();
   if (typeof initMusicOnBoot === 'function') initMusicOnBoot();
