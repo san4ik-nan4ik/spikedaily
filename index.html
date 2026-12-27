@@ -2487,6 +2487,7 @@ a:hover{color:var(--yellow)}
       A('Akunakunn', 11, 'акунакунн|акуна кунн'),
       A('Exen', 11, 'эксен|эксэн|exen'),
       A('WOOGI1411', 12, 'вуги1411|вуги 1411|вуги|woogi 1411'),
+      A('TriAxis', 9, 'трайаксис|трай аксис|триаксис|трай эксис|tri axis'),
       Df('Neomarbilan', 'неомарбилан|нео марбилан|неомар')
     ]),
 
@@ -2592,6 +2593,45 @@ a:hover{color:var(--yellow)}
     if (p.id === 'lvl-ball') next.push(patches['lvl-most-downloaded']);
   });
   D.PROMPTS = next;
+
+  var PROMPT_EXAMPLES = {
+    'lvl-official': 'Stereo Madness',
+    'lvl-ship': 'Stereo Madness',
+    'lvl-spikes': 'Stereo Madness',
+    'lvl-gravity': 'Dry Out',
+    'lvl-ball': 'Time Machine',
+    'lvl-most-downloaded': 'Bloodbath',
+    'mode-modifier': 'Корабль',
+    'mode-portal': 'Портал корабля',
+    'diff-rating': 'Hard',
+    'icon-custom': 'Кубик',
+    'icon-currency': 'Звезда',
+    'mech-orb': 'Жёлтая сфера',
+    'mech-trigger': 'Триггер цвета',
+    'mech-trigger-action': 'Цвет',
+    'mech-editor-object': 'Шип',
+    'creator-known': 'TriAxis',
+    'creator-extreme': 'IcEDCave',
+    'creator-players': 'Zoink',
+    'creator-verifier': 'Doggie',
+    'creator-community': 'Zoink',
+    'music-composer': 'Waterflame',
+    'music-official-track': 'Stereo Madness',
+    'music-bonus-track': 'The Seven Seas',
+    'music-composer-official': 'DJVI',
+    'demon-extreme': 'GRIEF',
+    'demon-popular': 'The Nightmare',
+    'stat-profile': 'Звёзды',
+    'stat-rewards': 'Луны',
+    'secret-coins': 'Stereo Madness',
+    'secret-items': 'Секретная монета'
+  };
+  D.PROMPTS.forEach(function (p) {
+    var exact = PROMPT_EXAMPLES[p.id] ? p.answers.filter(function (a) { return a.c === PROMPT_EXAMPLES[p.id]; })[0] : null;
+    if (!exact) exact = p.answers.filter(function (a) { return !a.d; })[0] || p.answers[0];
+    p.example = exact ? exact.c : '';
+  });
+  D.PROMPT_EXAMPLES = PROMPT_EXAMPLES;
 
   D.DATA_SOURCES = {
     snapshotDate: '2026-12-27',
@@ -3145,6 +3185,14 @@ function dismissCookie() {
 /* SpikeDaily — забег, таймер, результаты, шаринг. */
 
 function catLabel(cat) { return (D.CATEGORY_META[cat] && D.CATEGORY_META[cat].label) || cat; }
+function promptExample(p) {
+  if (p && p.example) return p.example;
+  if (p && p.answers) {
+    const a = p.answers.find(x => !x.d) || p.answers[0];
+    if (a) return a.c;
+  }
+  return 'ответ по теме вопроса';
+}
 function cloneAnswers(list) { return (list || []).map(a => Object.assign({}, a)); }
 
 /* ---------- Маршрут /play и запуск забега ---------- */
@@ -3260,7 +3308,7 @@ function playPageHTML(run) {
           '<p class="prompt-hint">Напиши любой подходящий ответ. Чем реже — тем больше очков.</p></div>' +
         '<form id="answerForm" class="answer-form" autocomplete="off" novalidate>' +
           '<label class="input-label" for="answerInput">Твой ответ</label>' +
-          '<div class="answer-row"><input class="answer-input" id="answerInput" name="answer" type="text" inputmode="text" enterkeyhint="send" maxlength="80" placeholder="Например: Clubstep" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="answerHelp feedback">' +
+          '<div class="answer-row"><input class="answer-input" id="answerInput" name="answer" type="text" inputmode="text" enterkeyhint="send" maxlength="80" placeholder="Например: ' + esc(promptExample(p)) + '" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="answerHelp feedback">' +
             '<button class="btn btn-primary btn-jump" id="jumpBtn" type="submit"><span>Прыжок</span>' + icon('bolt') + '</button></div>' +
           '<p class="input-help" id="answerHelp">Enter — отправить. Опечатки, транслит и синонимы допускаются.</p>' +
         '</form>' +
@@ -4326,7 +4374,7 @@ function howScoringPageHTML() {
     '<aside class="scoring-aside"><div class="side-card"><h2>Опечатки и варианты</h2><ul class="prose-list"><li>Регистр, «ё/е», лишние пробелы и дефисы не важны.</li><li>Кириллица и латиница сравниваются через транслитерацию: «Стерео Мэднесс» сработает.</li><li>Опечатки: расстояние Левенштейна ≤ 1 для коротких слов и ≤ 2 для длинных.</li><li>На таймауте недописанное слово читается как ближайший подходящий ответ, если он однозначен.</li><li>Синонимы и варианты одного ответа собраны в один канонический ответ.</li></ul></div>' +
       '<div class="side-card"><h2>Демо-выборка</h2><p>В офлайн-версии число игроков, средний результат и процент обогнанных считаются детерминированной демо-моделью по дню или номеру забега. Эти числа не являются реальной статистикой. В полной версии — серверные данные.</p></div>' +
       '<div class="side-card"><h2>Коротко</h2><p><b>5–25</b> очков за обычный ответ, <b>30</b> за Demon дня, <b>0</b> за промах или пустое поле. <b>100</b> очков = 100%; <b>210</b> = 100% + 110 очков.</p><a class="btn btn-ghost btn-sm btn-block" href="#/how-to-play">Как играть ' + icon('arrow-right') + '</a></div></aside></div>' +
-    '<div class="panel cta-panel"><div><h2>Проверить на практике</h2><p>Лучше один раз написать «Clubstep», чем три раза прочитать таблицу.</p></div><a class="btn btn-primary btn-lg" href="#/play">' + icon('bolt') + ' Начать забег дня</a></div>' +
+    '<div class="panel cta-panel"><div><h2>Проверить на практике</h2><p>Лучше один раз сыграть, чем три раза прочитать таблицу.</p></div><a class="btn btn-primary btn-lg" href="#/play">' + icon('bolt') + ' Начать забег дня</a></div>' +
   '</div></section>';
 }
 
