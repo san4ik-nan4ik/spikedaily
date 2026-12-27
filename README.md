@@ -24,7 +24,7 @@
 
 ## Аккаунты и сезон
 
-- Вход по одноразовой ссылке из письма через Supabase Auth; пароль не нужен. Кнопка Google-входа готова и включится после настройки OAuth-клиента в Supabase.
+- Вход по одноразовой ссылке из письма и через Google (OAuth 2.0) в Supabase Auth; пароль не нужен. Google Cloud project `spikedaily`: OAuth-клиент Web application с JavaScript origin `https://san4ik-nan4ik.github.io`, redirect URI `https://daiqmgyqvnxfqlmhhgpg.supabase.co/auth/v1/callback`; приложение в Google Auth Platform опубликовано (Production).
 - Таблицы `profiles`, `player_states`, `daily_scores` с RLS: игрок видит и меняет только свои данные; публичный рейтинг отдаётся через RPC `sd_leaderboard` и `sd_daily_leaderboard` без email.
 - Прогресс синхронизируется после забегов и покупок; при входе локальный прогресс объединяется с облачным. В профиле можно сменить ник, синхронизировать данные, выйти или удалить аккаунт (`sd_delete_my_account`).
 - С 27 декабря 2026 начат новый сезон: `LAUNCH_UTC` = 27.12.2026, сегодня День 1. Старые дни, бесконечные забеги, серия и архив сбрасываются миграцией по `season`; коллекция, звёзды и скины сохраняются.
